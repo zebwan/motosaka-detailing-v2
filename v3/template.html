@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:type" content="website"><meta property="og:title" content="{{TITLE}}"><meta property="og:description" content="{{DESC}}"><meta property="og:url" content="{{URL}}"><meta property="og:image" content="{{URL}}assets/img/og.jpg">
+<meta name="theme-color" content="#e6e6e6">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preload" href="assets/fonts/bric.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inst.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/bike-a.webp" as="image">
+<link rel="stylesheet" href="assets/css/style.css?v={{V}}">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{{LD}}</script>
+</head>
+<body>
+{{SYMBOL}}
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" aria-hidden="true">
+  <svg class="ld-bg" viewBox="0 0 1500 1093" preserveAspectRatio="xMidYMid slice"><path class="ld-1" d="M1720 -150C1380 120 1230 480 760 540C300 600 90 860 -220 1240" fill="none"/><path class="ld-2" d="M-220 -150C160 90 270 500 740 550C1200 600 1410 850 1720 1240" fill="none"/></svg>
+  <svg class="ld-logo" viewBox="-60 -60 2120 896">{{PIECES}}<path class="ld-tr" d="M440 78C800 10 1330 -6 1800 170" fill="none"/></svg>
+</div>
+<header class="nav">
+  <nav class="nl" aria-label="Main"><a class="np" href="#packages"><svg viewBox="0 0 110 36" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 30C20 -6 40 40 60 14S96 8 122 20"/></svg><span>Packages</span></a><a class="np" href="#reviews"><svg viewBox="0 0 110 36" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 30C20 -6 40 40 60 14S96 8 122 20"/></svg><span>Reviews</span></a></nav>
+  <a class="nlogo" href="#top" aria-label="Motosaka Detailing, back to top">{{LOGO}}</a>
+  <div class="nr"><p class="nt">By appointment<br>Johor Bahru</p>{{CTA_NAV}}</div>
+  <button type="button" class="ham" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="h1p" d="M10 11.5H18.5A4.5 4.5 0 0 1 18.5 20.5H9.5C4 20.5 4 16 9.5 16H22.5" fill="none"/><path class="h2p" d="M16 9.5V22.5" fill="none"/></svg></button>
+</header>
+<div class="menu" id="menu" aria-hidden="true" inert><a class="mp" href="#packages">Packages</a><a class="mp" href="#reviews">Reviews</a><a class="mp" href="#faq">Questions</a>{{CTA_MENU}}</div>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="htx"><h1 class="h1">{{HERO}}</h1>{{HP1}}{{HP2}}{{HP3}}</div>
+  <svg class="hl" viewBox="0 0 200 570" aria-hidden="true"><path d="M-30 40C95 60 185 170 172 310C158 455 20 520 -6 420C-30 325 112 262 146 372C178 480 80 575 -30 600"/></svg>
+  <svg class="hr" viewBox="0 0 323 460" aria-hidden="true"><path d="M350 22C205 -12 52 92 34 236C18 372 128 452 226 414C336 370 326 206 218 200C108 194 92 330 176 398C236 446 318 440 356 416"/></svg>
+  <div class="hcta">{{CTA_HERO}}</div>
+  <div class="stage">
+    <div class="bk ba"><div class="bk-in"><img src="assets/img/bike-a.webp" alt="White BMW sport bike after detailing" fetchpriority="high"><span class="gl" style="--m:url(../img/bike-a.webp)"></span></div></div>
+    <div class="bk bb"><div class="bk-in"><img src="assets/img/bike-b.webp" alt="Red Ducati Panigale after detailing"><span class="gl" style="--m:url(../img/bike-b.webp)"></span></div></div>
+  </div>
+  <svg class="rib" viewBox="0 0 1440 370" aria-hidden="true"><defs><path id="rp" d="M-120 372C280 96 900 28 1580 196"/><mask id="rm" maskUnits="userSpaceOnUse" x="-200" y="-100" width="1900" height="700"><path class="rm" d="M-120 352C280 76 900 8 1580 176" fill="none" stroke="#fff" stroke-width="132"/></mask></defs><path class="rb" d="M-120 352C280 76 900 8 1580 176" fill="none"/><g mask="url(#rm)"><text class="rt"><textPath href="#rp"><tspan class="ru">{{RIBBON}}</tspan><tspan>{{RIBBON}}</tspan><tspan>{{RIBBON}}</tspan></textPath></text></g></svg>
+</section>
+
+<section class="about"><div class="abw"><div class="abp"><p class="lab c">What we do</p><p class="abt">{{ABOUT}}</p>{{AP}}</div></div></section>
+
+<section class="show" aria-label="Recent work"><div class="track">{{SLIDES}}</div></section>
+
+<section class="pk" id="packages">{{H_PK}}<ul class="cards">{{CARDS}}</ul>
+  <div class="end"><div class="end-in"><p class="endt">{{END}}</p>{{EP}}{{CTA_END}}</div></div>
+</section>
+
+<section class="sv" id="services">{{H_SV}}
+  <div class="svb">
+    <svg class="sp d" viewBox="0 0 1440 1952" aria-hidden="true"><g><path class="sp0" d="M1462 58C1330 66 1220 104 1109 151C985 205 965 345 1055 358C1142 368 1132 236 1010 228C800 214 520 270 468 426C430 548 720 560 800 701C880 842 1262 742 1248 872C1240 930 1190 950 1152 976C985 1088 640 1050 580 1251C545 1382 1090 1330 1066 1446C1056 1492 1036 1512 1008 1526C860 1600 660 1640 566 1566C492 1504 602 1430 640 1536C676 1650 520 1766 418 1801C290 1846 130 1874 -24 1884"/><path class="sp1" d="M1462 58C1330 66 1220 104 1109 151C985 205 965 345 1055 358C1142 368 1132 236 1010 228C800 214 520 270 468 426C430 548 720 560 800 701C880 842 1262 742 1248 872C1240 930 1190 950 1152 976C985 1088 640 1050 580 1251C545 1382 1090 1330 1066 1446C1056 1492 1036 1512 1008 1526C860 1600 660 1640 566 1566C492 1504 602 1430 640 1536C676 1650 520 1766 418 1801C290 1846 130 1874 -24 1884"/></g></svg>
+    <svg class="sp m" viewBox="0 0 390 1496" aria-hidden="true"><g><path class="sp0" d="M412 92C210 126 58 160 60 262C62 360 338 330 338 462C338 590 82 588 86 712C90 836 346 792 338 908C330 1010 62 990 72 1116C82 1228 338 1204 318 1326C300 1430 110 1404 -24 1446"/><path class="sp1" d="M412 92C210 126 58 160 60 262C62 360 338 330 338 462C338 590 82 588 86 712C90 836 346 792 338 908C330 1010 62 990 72 1116C82 1228 338 1204 318 1326C300 1430 110 1404 -24 1446"/></g></svg>
+    <ul class="layers">{{LAYERS}}</ul>
+  </div>
+</section>
+
+<section class="rv" id="reviews">{{H_RV}}
+  <div class="rvb"><div class="deckbg" tabindex="0" role="group" aria-label="Reviews. Use the arrow keys to change card."><ul class="deck">{{REVS}}</ul><div class="ticks" aria-hidden="true"></div><span class="narr" aria-hidden="true"><svg viewBox="0 0 15 18"><path d="M7.5 17V1.5M1.5 7.5l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+</section>
+
+<section class="fa" id="faq"><div class="fal">{{H_FQ}}<img class="cat" src="assets/img/icon2.webp" alt="" width="1000" height="860" loading="lazy"></div><ul class="far">{{FAQS}}</ul></section>
+</main>
+
+<footer class="ft">
+  <svg class="fbg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-60 180C180 40 420 90 380 280C340 460 130 420 190 260C250 110 620 120 700 300C780 480 560 620 480 500C400 380 640 260 860 330C1080 400 1060 620 920 600C780 580 860 330 1100 260C1290 205 1420 330 1500 260"/><path d="M-60 760C120 620 300 640 340 760C380 880 200 900 220 780C240 640 560 700 760 760C960 820 1160 700 1120 600C1080 500 960 620 1080 720C1200 820 1380 760 1500 640"/></svg>
+  <div class="ftw">
+    <div class="ftt">
+      <div class="ftl"><p class="fth">Right, let's get it clean</p>{{CTA_FOOT}}<div class="fte"><p class="fk">Email us</p><a class="fla" href="mailto:{{MAIL}}">{{MAIL}}</a></div></div>
+      <div class="ftr"><div class="fr1"><div class="fc"><p class="fk">On this page</p><a class="fla" href="#packages">Packages</a><a class="fla" href="#reviews">Reviews</a><a class="fla" href="#faq">Questions</a></div><div class="fc s"><a class="fla x" href="{{WA}}" target="_blank" rel="noopener">WhatsApp</a><a class="fla x" href="{{IG}}" target="_blank" rel="noopener">Instagram</a><a class="fla x" href="{{TT}}" target="_blank" rel="noopener">TikTok</a></div></div>
+      <div class="fr2"><a class="fla" href="tel:+{{WAN}}">{{PHONE}}</a><a class="fla" href="{{MAPS}}" target="_blank" rel="noopener">Johor Bahru</a></div></div>
+    </div>
+    <div class="ftb"><p class="fcr">© 2026 Motosaka Detailing</p><div class="flogo">{{LOGO}}</div></div>
+  </div>
+</footer>
+
+<div class="bar">{{CTA_BAR}}</div>
+
+<div class="ct" id="book" role="dialog" aria-modal="true" aria-labelledby="cth" aria-hidden="true" inert>
+  <svg class="ctw" viewBox="0 0 998 901" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-160 120C260 -70 940 60 760 380C590 680 90 470 170 760C250 1020 860 930 1160 800" fill="none"/></svg>
+  <div class="cts" data-lenis-prevent>
+    <div class="ctn"><span class="cln">{{LOGO}}</span><button type="button" class="cl"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Close</span></button></div>
+    <div class="ctc">
+      <div class="ctl"><h2 class="ch" id="cth"><span class="c1">Got a bike</span> <span class="c2">that needs</span> <span class="c3">some</span> <span class="c4">love?</span></h2><p class="cs">or just ask us anything</p></div>
+      <form class="cf" novalidate>
+        <fieldset class="ff"><legend>What do you need?</legend><div class="chips">{{CHIPS}}</div><div class="inc" aria-live="polite"></div></fieldset>
+        <div class="f2"><label class="f"><span>Your name</span><input name="name" autocomplete="name" required><em>Please add your name</em></label><label class="f"><span>Your bike</span><input name="bike" placeholder="Make and model" required><em>Please tell us the bike</em></label></div>
+        <label class="f"><span>When suits you?</span><input name="when" placeholder="Saturday morning, for example"></label>
+        <div class="cfs">{{CTA_SEND}}<p>Opens WhatsApp with your message ready.</p></div>
+      </form>
+    </div>
+    <div class="ctf"><a class="so" href="{{IG}}" target="_blank" rel="noopener"><span>Instagram</span></a><img class="cti" src="assets/img/icon1.webp" alt="" loading="lazy"><a class="so" href="{{TT}}" target="_blank" rel="noopener"><span>TikTok</span></a></div>
+  </div>
+</div>
+<script id="pk" type="application/json">{{PK}}</script>
+<script src="assets/js/gsap.min.js"></script><script src="assets/js/ScrollTrigger.min.js"></script><script src="assets/js/SplitText.min.js"></script><script src="assets/js/DrawSVGPlugin.min.js"></script><script src="assets/js/lenis.min.js"></script>
+<script src="assets/js/main.js?v={{V}}"></script>
+</body>
+</html>
