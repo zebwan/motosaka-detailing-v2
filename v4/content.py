@@ -42,12 +42,21 @@ NUMBERS = [("", "5.0", "", "Google rating"), ("", "92", "", "Google reviews"), (
 ABOUT = ("Motosaka is a motorcycle detailing studio in Johor Bahru. We wash, polish, correct and restore bikes by appointment, "
          "from scooters to superbikes. Prices are confirmed before we start.")
 
+# services film: package key, short name (list), title, what we do, then the labels that point at the bike:
+# (across, down) in shares of the film picture at that stop, label, side the label sits on
 SERVICES = [
- ("Motorcycle wash", "A pH-neutral wash for the body, wheels, chain and key areas, then dried by hand.", "Premium Plus+ · Signature Treatment"),
- ("Snow foam", "Snow foam lifts dirt off the bike before the paint is touched.", "Premium Plus+ · Signature Treatment · Gold Class Detail"),
- ("Paint correction", "Three-stage machine polishing for swirl marks and light scratches.", "Level 3 Correction · Full Restoration"),
- ("Exhaust polishing", "Removes heat stains and oxidation from stainless steel, chrome and titanium.", "Exhaust Enhancement"),
- ("Wax and sealant", "A sealant or carnauba wax finish for gloss and paint protection.", "Signature Treatment · Gold Class Detail"),
+ ("premium-plus", "Wash", "Snow foam motorcycle wash", "Snow foam lifts the dirt before we touch the paint. Then a pH-neutral wash for the body, wheels and chain, dried by hand.",
+  [(.545, .35, "Snow foam", "r"), (.625, .72, "Wheels and chain", "r")]),
+ ("gold-class", "Wheels", "Wheel and rim cleaning", "Gold Class Detail cleans deeper into the wheels, then finishes the bike with a carnauba wax coat.",
+  [(.625, .24, "Carnauba wax finish", "l"), (.585, .57, "Deeper wheel cleaning", "l")]),
+ ("level-3", "Paint", "Paint correction", "Three-stage machine polishing for swirl marks and light scratches. It removes about 80% to 95% of them.",
+  [(.56, .27, "Swirls and light scratches", "l"), (.47, .72, "Three-stage polishing", "l")]),
+ ("signature", "Seat and tank", "Leather care and paint sealant", "Signature Treatment adds an exterior sealant and leather restoration where suitable to the full wash.",
+  [(.565, .66, "Leather care", "l"), (.70, .40, "Exterior sealant", "l")]),
+ ("exhaust", "Exhaust", "Motorcycle exhaust polishing", "We remove heat stains and oxidation from stainless steel, chrome and titanium. Gold Class Detail is included.",
+  [(.69, .47, "Heat stains and oxidation", "r"), (.53, .55, "Polished metal", "l")]),
+ ("restoration", "Full bike", "Full motorcycle restoration", "Selected panels and covers come off for a deep clean, then paint correction and ceramic protection.",
+  [(.555, .36, "Paint and ceramic protection", "r"), (.40, .56, "Hard-to-reach areas", "l")]),
 ]
 WORK_H = ["Motorcycles detailed at", "our Johor Bahru studio."]
 WORK = [("t1", "Vintage scooter", "Silver vintage scooter after detailing"), ("t2", "Cafe racer", "Green cafe racer after detailing"),

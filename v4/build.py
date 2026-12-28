@@ -26,12 +26,19 @@ def ring_line(ws):
 cards = ''.join(f'''<li class="card"><button type="button" data-book="{k}" aria-label="Book {e(n)}, {price(p,f)}"><span class="cm"><span class="tag">{e(l)}</span><img src="assets/img/c{i}a.webp" alt="{e(alt)}" width="800" height="770" loading="lazy" decoding="async" draggable="false"><img class="ch" src="assets/img/c{i}b.webp" alt="" width="800" height="770" loading="lazy" decoding="async" draggable="false"><span class="cg">Book this package{AR}</span></span><span class="cb"><span class="ct"><b>{e(n)}</b><span>{e(t)}</span></span><span class="dose">{'<small>From</small>' if f else '<small>Price</small>'}<b>{p}</b></span></span></button></li>''' for i, (k, n, p, f, l, t, inc, alt) in enumerate(PACKAGES, 1))
 nums = ''.join(f'<li class="fst"><b data-n="{n}" data-a="{a}" data-z="{z}">{a}{n}{z}</b><span>{e(l)}</span></li>' for a, n, z, l in NUMBERS)
 rows = ''.join(f'''<li class="acc"><button type="button" class="row" aria-expanded="false" aria-controls="x-{k}"><b>{e(n)}</b><span class="c2">{e(l)}</span><span class="c3">{e(t)}</span><span class="c4"><i class="chip">{price(p,f)}</i></span>{PL}</button><div class="more" id="x-{k}" inert><div><div class="mi"><ul>{''.join(f"<li>{e(x)}</li>" for x in inc)}</ul><div class="docs"><a class="doc hb" href="{wa(f"Hi Motosaka, can you advise if {n} suits my bike? Here's a photo:")}" {ext}><i class="wp"></i><span>{roll("Send a photo first")}<small>We tell you if this package suits your bike</small></span>{AR}</a><button type="button" class="doc dk hb" data-book="{k}"><i class="wp"></i><span>{roll("Book this package")}<small>WhatsApp opens with your message ready</small></span>{AR}</button></div></div></div></div></li>''' for k, n, p, f, l, t, inc, _ in PACKAGES)
-def tick(i, n=96):
-    a = 2*math.pi*i/n; r0, r1 = (46, 49) if i % 8 == 0 else (47, 49)
-    return f'<line x1="{math.sin(a)*r0:.2f}" y1="{-math.cos(a)*r0:.2f}" x2="{math.sin(a)*r1:.2f}" y2="{-math.cos(a)*r1:.2f}"/>'
-ticks = ''.join(tick(i) for i in range(96))
-svc = ''.join(f'<li{" class=on" if i==0 else ""}><button type="button" data-line="{e(l)}" data-ex="{e(x)}">{e(n)}</button></li>' for i, (n, l, x) in enumerate(SERVICES))
-svc_text = ''.join(f'<li>{e(n)}: {e(l)} {e(x)}</li>' for n, l, x in SERVICES)
+INFO = {k: (n, price(p, f), t) for k, n, p, f, l, t, *_ in PACKAGES}
+FILM = json.load(open('assets/film/pack.json')); STOPS, WASH = FILM['stops'], FILM['wash']
+# the road through the film, in hundredths of a screen: hold on a stop, or travel from picture a to picture b
+HOLD, ROAD = 50, []
+for i, f in enumerate(STOPS):
+    ROAD.append((HOLD if 0 < i else 36, f, f, i))
+    if i == 0: ROAD.append((85, 0, WASH, -1)); f = WASH
+    if i + 1 < len(STOPS): ROAD.append((round((STOPS[i+1] - f) * .56), f, STOPS[i+1], -2))
+LEN = sum(r[0] for r in ROAD)
+svc = ''.join(f'<li><button type="button"><span>{e(s)}</span></button></li>' for _, s, *_ in SERVICES)
+stops = ''.join(f'''<li class="stop"><img src="assets/film/s{i}.webp" alt="{e(t)} on a red sport motorcycle" width="1200" height="675" loading="lazy" decoding="async"><h3>{e(t)}</h3><p class="sd">{e(d)}</p><p class="sk"><b>{e(INFO[k][1])}</b><span>{e(INFO[k][0])}, {e(INFO[k][2])}</span></p><div class="sb">{btn("Book this service", f'data-book="{k}" aria-label="Book {e(t.lower())}, {e(INFO[k][0])}"', "mid")}</div></li>''' for i, (k, s, t, d, _) in enumerate(SERVICES))
+pins = ''.join(f'<span class="spot p{sd}" data-i="{i}" data-x="{x}" data-y="{y}"><i></i><b>{e(w)}</b></span>' for i, q in enumerate(SERVICES) for x, y, w, sd in q[4])
+reel = json.dumps(dict(road=ROAD, cx=FILM['cx']), separators=(',', ':'))
 CELL = ['1/1', '1/2', '1/4', '2/2', '2/3', '2/4', '3/1', '3/2']
 tiles = ''.join(f'<li class="tile" style="--c:{CELL[i]}"><button type="button" data-book aria-label="Book detailing for your {e(n.lower())}"><img src="assets/img/{f}.webp" alt="{e(a)}" width="820" height="502" loading="lazy" decoding="async"><span>{e(n)}</span><em>Book yours{AR}</em></button></li>' for i, (f, n, a) in enumerate(WORK))
 STAR = '<svg class="stars" viewBox="0 0 88 16" role="img" aria-label="5 out of 5 stars">' + ''.join(f'<path transform="translate({i*18} 0)" d="M8 .8l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.200l-4.500 2.400.9-5L.8 6.100l5-.7z"/>' for i in range(5)) + '</svg>'
@@ -55,7 +62,7 @@ ctx = dict(V=V, TITLE=TITLE, DESC=DESC, URL=URL, LD=ld, SYM=sym, AR=AR, LOGO=log
   H1=''.join(f'<span class="ml"><span>{x}</span></span>' for x in H1), NAVBTN=btn('Book now', 'data-book', 'nb'),
   HCTA=btn('Book on WhatsApp', 'data-book', 'big'), CCTA=btn('Book on WhatsApp', 'data-book', 'big wh'), PKALL=btn('See price list', 'href="#prices"', 'mid'), RXALL=btn('Book on WhatsApp', 'data-book', 'mid'),
   RING=''.join(ring_line(x) for x in RING), LABS=''.join(f'<button type="button" class="lab l{k}" data-k="{k}" tabindex="-1"><span>{t}</span></button>' for k, t in RING_LABELS),
-  CARDS=cards, NPK=len(PACKAGES), NUMS=nums, ABOUT=e(ABOUT), ROWS=rows, TICKS=ticks, SVC=svc, SVCT=svc_text, SL=e(SERVICES[0][1]), SX=e(SERVICES[0][2]), NSV=len(SERVICES),
+  CARDS=cards, NPK=len(PACKAGES), NUMS=nums, ABOUT=e(ABOUT), ROWS=rows, SVC=svc, STOPS=stops, PINS=pins, REEL=reel, LEN=LEN,
   WORKH=ml(WORK_H), TILES=tiles, REVS=revs, TABS=tabs, FAQS=faqs, PK=json.dumps(PK), CHIPS=chips, WA=wa(WA_TEXT), WAP=wa(WA_PHOTO), WAN=WA, IG=IG, TT=TT, MAPS=MAPS, MAIL=MAIL, PHONE=PHONE, EXT=ext,
   FNAV=''.join(f'<a href="{h}">{t}</a>' for t, h in NAV), SEND='<button type="submit" class="big wh hb"><i class="wp"></i>' + roll('Send on WhatsApp') + AR + '</button>', BARCTA=btn('Book on WhatsApp', 'data-book', 'big'))
 t = open('template.html').read(); miss = set(re.findall(r'\{\{(\w+)\}\}', t)) - set(ctx); assert not miss, miss
