@@ -113,7 +113,7 @@ function start(){
 }
 
 /* ---------- review cards ---------- */
-(function(){var bg=$('.deckbg'),cs=$$('.tc'),N=cs.length,cur=0,busy=false,rot=[-7.5,6.8,-5.5,8.2,-8.5].slice(0,N),tk=$('.ticks'),ar=$('.narr');
+(function(){var bg=$('.deckbg'),cs=$$('.tc'),N=cs.length,cur=0,busy=false,rot=[-7.5,6.8,-5.5,8.2,-8.5,5.6,-6.4,7.4].slice(0,N),tk=$('.ticks'),ar=$('.narr');
   cs.forEach(function(c,i){tk.appendChild(document.createElement('i'));gsap.set(c,{rotation:i?rot[i]:0,zIndex:N-i})});
   function ticks(i){var v=innerWidth<480;$$('i',tk).forEach(function(t,k){var o={opacity:k===i?1:.35,duration:.35,ease:'power2.out'};o[v?'height':'width']=k===i?34:14;gsap.to(t,o)})}ticks(0);
   function order(){cs.forEach(function(c,i){c.style.zIndex=N-(i-cur+N)%N;c.setAttribute('aria-hidden',i!==cur);if(i!==cur)gsap.to(c,{rotation:rot[i],duration:.35,ease:'power2.out'})})}order();
@@ -149,7 +149,7 @@ addEventListener('keydown',function(e){if(e.key==='Escape'){if(shown)shut();else
   if(e.key==='Tab'&&shown){var f=$$('button,a,input',ct).filter(function(x){return x.offsetParent}),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 $$('.f input[required]').forEach(function(i){i.addEventListener('input',function(){if(i.value.trim())i.closest('.f').classList.remove('bad')})});
 form.addEventListener('submit',function(e){e.preventDefault();var bad=$$('input[required]',form).filter(function(i){var b=!i.value.trim();i.closest('.f').classList.toggle('bad',b);i.setAttribute('aria-invalid',b);return b});if(bad.length){bad[0].focus();gsap.fromTo(bad.map(function(i){return i.closest('.f')}),{x:-8},{x:0,duration:.6,ease:'elastic.out(1.2,.3)'});return}
-  var v=form.elements,k=PK[v.package.value],m=['Hi Motosaka, I\'d like to book my bike in.','','Name: '+v.name.value.trim(),'Bike: '+v.bike.value.trim(),'Package: '+(k?k.n+' ('+k.p+')':'Not sure yet, please advise')];if(v.when.value.trim())m.push('When: '+v.when.value.trim());
+  var v=form.elements,k=PK[v.package.value],m=['Hi Motosaka, I would like to book a detailing appointment.','','Name: '+v.name.value.trim(),'Motorcycle: '+v.bike.value.trim(),'Package: '+(k?k.n+' ('+k.p+')':'Not sure yet, please advise')];if(v.when.value.trim())m.push('Preferred day: '+v.when.value.trim());
   var u='https://wa.me/60124058765?text='+encodeURIComponent(m.join('\n'));window.__lastWa=u;window.open(u,'_blank','noopener')});
 
 /* ---------- loader ---------- */

@@ -51,14 +51,14 @@ def grp(o):
 pieces = ''.join(f'<path class="lp {grp(o)}" d="{o["d"]}"/>' for o in L['p'])
 sym = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 {L["w"]} {L["h"]}"><path fill="currentColor" d="{"".join(o["d"] for o in L["p"])}"/></symbol></svg>'
 t = open('template.html').read()
-ctx = dict(V=V, TITLE=TITLE, DESC=DESC, URL=URL, LD=faq_ld, SYMBOL=sym, PIECES=pieces, LW=L['w'], LH=L['h'], NAVLOGO=logo('lg', 'Motosaka Detailing'), LOGO=logo('lg'),
+ctx = dict(**{k: e(getattr(T, k)) for k in 'FORM_P FOOT PLACE COPY HELP_P PK_P'.split()}, **{'F_' + k: e(v) for k, v in T.FORM.items()}, V=V, TITLE=TITLE, DESC=DESC, URL=URL, LD=faq_ld, SYMBOL=sym, PIECES=pieces, LW=L['w'], LH=L['h'], NAVLOGO=logo('lg', 'Motosaka Detailing'), LOGO=logo('lg'),
   HERO=HERO, HP1=pill(HERO_PILLS[0], 'p1'), HP2=pill(HERO_PILLS[1], 'p2'), HP3=pill(HERO_PILLS[2], 'p3'), RIBBON=rib,
   ABOUT=e(ABOUT), AP=''.join(pill(x, f'a{i}') for i, x in enumerate(ABOUT_PILLS, 1)), SLIDES=slides, CARDS=cards, END=END,
   EP=''.join(pill(x, f'e{i}') for i, x in enumerate(END_PILLS, 1)), LAYERS=layers, REVS=revs, FAQS=faqs, CHIPS=chips, PK=json.dumps(PK),
-  CTA_NAV=cta('Book now', 'data-book'), CTA_HERO=cta('Book an appointment', 'data-book', 'big'), CTA_END=cta('Send a photo', f'href="{wa(WA_PHOTO)}" target="_blank" rel="noopener"', 'big'),
-  CTA_FOOT=cta('Book now', 'data-book'), CTA_MENU=cta('Book now', 'data-book'), CTA_BAR=cta('Book on WhatsApp', f'href="{wa(WA_TEXT)}" target="_blank" rel="noopener"', 'big'),
-  CTA_SEND='<button type="submit" class="cta big inv"><span class="cta-fill"></span><span class="cta-t">Send on WhatsApp</span><span class="cta-a">' + ARROW + '</span></button>',
-  H_PK=header('Packages and prices', 'Motorcycle detailing packages'), H_SV=header('Our services', 'Bike wash, polish and restoration'), H_RV=header('Google reviews', 'Customer reviews'), H_FQ=header('Motorcycle detailing FAQ', 'Common questions', 'faqh'),
+  CTA_NAV=cta(T.B_BOOK_SHORT, 'data-book'), CTA_HERO=cta(T.B_BOOK, 'data-book', 'big'), CTA_END=cta(T.B_PHOTO, f'href="{wa(WA_PHOTO)}" target="_blank" rel="noopener"', 'big'),
+  CTA_FOOT=cta(T.B_BOOK_SHORT, 'data-book'), CTA_MENU=cta(T.B_BOOK_SHORT, 'data-book'), CTA_BAR=cta(T.B_WA, f'href="{wa(WA_TEXT)}" target="_blank" rel="noopener"', 'big'),
+  CTA_SEND='<button type="submit" class="cta big inv"><span class="cta-fill"></span><span class="cta-t">' + T.B_SEND + '</span><span class="cta-a">' + ARROW + '</span></button>',
+  H_PK=header(T.PK_K, ' '.join(T.PK_H)), H_SV=header(T.SV_K, ' '.join(T.SV_H)), H_RV=header(T.RV_K, ' '.join(T.RV_H)), H_FQ=header(T.FQ_K, ' '.join(T.FQ_H), 'faqh'),
   WA=wa(WA_TEXT), WAN=WA, IG=IG, TT=TT, MAPS=MAPS, MAIL=MAIL, PHONE=PHONE, AR=ARROW)
 out = re.sub(r'\{\{(\w+)\}\}', lambda m: str(ctx[m[1]]), t)
 open('index.html', 'w').write(out); print('index.html', len(out))

@@ -252,7 +252,7 @@
     /* hero content dissolves as the intro rides over the pinned hero,
        the starfield stays behind it (as in the reference template) */
     if (heroContent) {
-      const p = clamp(y / (window.innerHeight * 0.72), 0, 1);
+      const p = clamp(y / (window.innerHeight * 0.42), 0, 1);
       heroContent.style.opacity = String(1 - p);
       heroContent.style.transform = `translate3d(0,${-p * 70}px,0)`;
       heroContent.style.pointerEvents = p > 0.85 ? 'none' : '';
@@ -506,31 +506,21 @@
     e.preventDefault();
     const f = e.target;
     const get = (n) => (f.elements[n]?.value || '').trim();
-    const name = get('name'), email = get('email');
-    if (!name || !email) {
-      (name ? f.elements.email : f.elements.name).focus();
+    const name = get('name'), bike = get('bike');
+    if (!name || !bike) {
+      (name ? f.elements.bike : f.elements.name).focus();
       return;
     }
     const pkg = get('package');
     const msg = [
-      "Hi Motosaka, I'd like to make an enquiry.",
+      'Hi Motosaka, I would like to book a detailing appointment.',
       '',
       `Name: ${name}`,
-      `Email: ${email}`,
-      get('bike') && `Bike: ${get('bike')}`,
-      `Treatment: ${pkg || 'Not sure yet — please advise'}`,
-      get('message') && '',
-      get('message') && `Details: ${get('message')}`,
-    ].filter((l) => l !== false && l !== undefined).join('\n');
+      `Motorcycle: ${bike}`,
+      `Package: ${pkg || 'Not sure yet, please advise'}`,
+      get('when') && `Preferred day: ${get('when')}`,
+    ].filter(Boolean).join('\n');
     window.open(wa(msg), '_blank', 'noopener');
-  });
-
-  $('.ft-form')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const v = (e.target.elements.email?.value || '').trim();
-    if (!v) { e.target.elements.email.focus(); return; }
-    window.open(wa(`Hi Motosaka, please add me to your updates list: ${v}`), '_blank', 'noopener');
-    e.target.reset();
   });
 
   /* ────────────────────────── play videos in view, pause them when not.

@@ -39,30 +39,34 @@ function render(){
 function railSet(){}railSet.done=true;
 var darks=$$('[data-dark]');
 function tone(){var y=36,light;if(shown)return;
-  if(menuOpen)light=desk;else{light=T.p<.72||T.w>.8;if(light&&T.w>.8)light=!darks.some(function(d){if(d.closest('.hg'))return false;var r=d.getBoundingClientRect();return r.top<y&&r.bottom>y})}
+  if(menuOpen)light=desk;else{light=T.w>.8;if(light)light=!darks.some(function(d){if(d.closest('.hg'))return false;var r=d.getBoundingClientRect();return r.top<y&&r.bottom>y})}
   head.classList.toggle('on-light',light)}
 addEventListener('scroll',function(){document.body.classList.toggle('off',scrollY>innerHeight*.05);tone()},{passive:true});
 var h1=$$('#h1 .ml>span'),hb=$('.hero .big');
-var story=gsap.timeline({defaults:{ease:'none'},onUpdate:render,scrollTrigger:{trigger:flow,start:'top top',end:'bottom 200%',scrub:calm?true:1,invalidateOnRefresh:true}})
-  .to(T,{p:1,duration:.22,ease:'power1.inOut'},0).to(T,{hy:-.16,duration:.22,ease:'power1.in'},0)
+var story=gsap.timeline({defaults:{ease:'none'},onUpdate:render,scrollTrigger:{trigger:flow,start:'top top',end:'bottom 200%',scrub:calm?true:.55,invalidateOnRefresh:true}})
+  .to(T,{p:1,duration:.2,ease:'power1.inOut'},0).to(T,{hy:-.16,duration:.2,ease:'power1.in'},0)
   .fromTo(h1,{y:0,opacity:1},{y:function(i,e){return-e.offsetHeight*1.1},opacity:0,duration:.07,stagger:.015,ease:'power2.in',immediateRender:false},0)
+  .fromTo('.lead',{y:0,opacity:1},{y:function(){return-innerHeight*.05},opacity:0,duration:.06,ease:'power2.in',immediateRender:false},0)
   .fromTo(hb,{y:0,opacity:1},{y:function(){return-innerHeight*.08},opacity:0,duration:.06,ease:'power2.in',immediateRender:false},0)
-  .to(T,{lift:1,duration:.78},.22).to(T,{c:1,duration:.3},.22).to(T,{u:1,duration:.36},.22).to(T,{l0:1,duration:.08},.56).to(T,{l1:1,duration:.08},.64).to(T,{l2:1,duration:.08},.72)
-  .to(T,{x:1,duration:.13,ease:'power2.in'},1).to(T,{w:1,duration:.16},1).to({},{duration:.03},1.16);
-story.eventCallback('onUpdate',function(){var t=story.time(),on=t>.8&&t<1;if(on!==live){live=on;labs.forEach(function(l){l.tabIndex=on?0:-1});if(!on)setK(null)}render()});
+  .to(T,{lift:1,duration:.58},.2).to(T,{c:1,duration:.2},.17).to(T,{u:1,duration:.3},.17).to(T,{l0:1,duration:.07},.4).to(T,{l1:1,duration:.07},.45).to(T,{l2:1,duration:.07},.5)
+  .to(T,{x:1,duration:.12,ease:'power2.in'},.8).to(T,{w:1,duration:.16},.8).to({},{duration:.03},.96);
+story.eventCallback('onUpdate',function(){var t=story.time(),on=t>.57&&t<.8;if(on!==live){live=on;labs.forEach(function(l){l.tabIndex=on?0:-1});if(!on)setK(null)}render()});
 ScrollTrigger.addEventListener('refresh',render);
 /* liquids only draw while they can be seen */
 var lt=0,skip=0;function sizes(){sea.size();tide.size()}
 gsap.ticker.add(function(t){var dt=Math.min(.05,t-lt);lt=t;var past=flow.getBoundingClientRect().bottom<0;if(past)return;
   var a=T.p>.02&&T.w<.98,b=T.w>.02;sea.t+=dt;tide.t+=dt;$('#sea').style.visibility=a?'visible':'hidden';$('#tide').style.visibility=b?'visible':'hidden';
   if(!sea.gl&&T.p===1&&T.w===0&&(skip^=1))return;if(a)sea.draw();if(b)tide.draw()});
-/* magnifying lens over the photo, mouse only */
-if(mouse&&desk&&!calm){var ln=$('.lens'),li=$('img',ln),Z=1.39,L={x:innerWidth/2,y:innerHeight/2,o:0,s:.6},on=false,D=0,hw=0,hh=0;
-  var fit=function(){D=ln.offsetWidth;hw=hero.offsetWidth;hh=hero.offsetHeight;li.style.width=hw*Z+'px';li.style.height=hh*Z+'px'};
-  var put=function(){ln.style.transform='translate3d('+(L.x-D/2)+'px,'+(L.y-D/2)+'px,0) scale('+L.s+')';ln.style.opacity=L.o;li.style.transform='translate3d('+(D/2-L.x*Z)+'px,'+(D/2-L.y*Z)+'px,0)'};
-  hero.addEventListener('pointermove',function(e){if(!li.src){li.src=$('#hi').currentSrc;fit()}var hit=e.target.closest('.big,h1')||T.p>.01;if(!hit&&!on){on=true;L.x=e.clientX;L.y=e.clientY;gsap.to(L,{o:1,s:1,duration:.7,ease:EX,overwrite:'auto',onUpdate:put})}
-    if(hit&&on)out();if(on)gsap.to(L,{x:e.clientX,y:e.clientY,duration:.55,ease:'power3.out',onUpdate:put,overwrite:false})});
-  var out=function(){on=false;gsap.to(L,{o:0,s:.6,duration:.45,ease:'power2.out',onUpdate:put})};hero.addEventListener('pointerleave',out);addEventListener('scroll',function(){if(on)out()},{passive:true});addEventListener('resize',function(){if(li.src)fit()})}
+/* hero film: the studio lights come on, then a slow camera push that loops. The still pictures stay underneath as the fallback */
+(function(){var v=$('#hv'),ok=false,over=false,from=+v.dataset.loop;function still(){if(!ok)hm.classList.add('lit')}      // no film: the lit photo fades up over the dark one
+  var net=navigator.connection||{};if(calm||net.saveData||/2g/.test(net.effectiveType||'')||/[?&]nofilm/.test(location.search)){still();return}
+  v.muted=true;v.src=matchMedia('(max-width:600px)').matches?v.dataset.s:v.dataset.l;v.preload='auto';
+  v.addEventListener('playing',function(){ok=true;hm.classList.add('film-on')});v.addEventListener('error',still);
+  v.addEventListener('ended',function(){v.currentTime=from;play()});
+  function play(){var p=v.play();if(p&&p.catch)p.catch(function(){still()})}
+  setTimeout(still,4500);play();
+  gsap.ticker.add(function(){var off=T.p>=.96;if(off!==over){over=off;off?v.pause():play()}});
+  window.__hero={get ok(){return ok},v:v}})();
 
 /* ---------- draggable rails (packages, reviews) ---------- */
 function rail(box,tr,bar,pv,nx,cnt){var x=0,tx=0,max=0,step=0,n=tr.children.length,drag=false,moved=0,lx=0,ly=0,v=0,cur=-1,lt=0,o={};
@@ -106,7 +110,7 @@ if(!calm){
 /* ---------- services film: the camera goes round the bike and stops at each service ---------- */
 var sfOn=false;
 (function(){if(calm)return;                                             // reduced motion: the six services stay as pictures and text
-  var sec=$('#services'),box=$('.sm',sec),cv=$('#vc'),stops=$$('.stop',sec),tabs=$$('.sl button',sec),pins=$$('.spot',sec),J=JSON.parse($('#rl').textContent),R=J.road,sum=0,road=R.map(function(r){var o={a:sum,w:r[0],f:r[1],t:r[2],k:r[3]};sum+=r[0];return o});
+  var sec=$('#services'),box=$('.film',sec),cv=$('#vc'),stops=$$('.stop',sec),tabs=$$('.sl button',sec),pins=$$('.spot',sec),J=JSON.parse($('#rl').textContent),R=J.road,sum=0,road=R.map(function(r){var o={a:sum,w:r[0],f:r[1],t:r[2],k:r[3]};sum+=r[0];return o});
   var small=matchMedia('(max-width:991px)'),V=(document.querySelector('script[src*="reel.js"]').src.match(/\?v=\d+/)||[''])[0],reel=Reel(cv,'assets/film/',V,{upright:function(){return small.matches},onready:function(){box.classList.add('ready')}});
   var top=0,span=1,wide=0,inside=false,keep=0,cur=-2,pinAt=-2,mid=[];road.forEach(function(o,i){if(o.k>=0)mid[o.k]=o.k===0?0:o.k===stops.length-1?o.a+o.w*.6:o.a+o.w*.5});
   function size(){var back=wide&&wide!==innerWidth&&inside?keep:-1;wide=innerWidth;top=sec.getBoundingClientRect().top+scrollY;span=Math.max(1,sec.offsetHeight-innerHeight);reel.size();
@@ -178,8 +182,8 @@ addEventListener('keydown',function(e){if(e.key==='Escape'){if(shown)shut();else
   if(e.key==='Tab'&&(shown||menuOpen)){var f=$$('button,a,input',shown?bk:menu).filter(function(z){return z.offsetParent&&(z.type!=='radio'||z.checked)});if(!shown)f.push(mb);var a=f[0],z=f[f.length-1],c=document.activeElement;if(e.shiftKey&&c===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&c===z){e.preventDefault();a.focus()}}});
 $$('.flds [required]').forEach(function(i){i.addEventListener('input',function(){if(i.value.trim()){i.removeAttribute('aria-invalid');if(!$('[aria-invalid=true]',form))err.textContent=''}})});
 form.addEventListener('submit',function(e){e.preventDefault();var bad=$$('[required]',form).filter(function(i){var b=!i.value.trim();b?i.setAttribute('aria-invalid',true):i.removeAttribute('aria-invalid');return b});
-  if(bad.length){err.textContent=bad.length>1?'Please add your name and bike model.':bad[0].name==='name'?'Please add your name.':'Please add your bike model.';bad[0].focus();if(!calm)gsap.fromTo(bad,{x:-7},{x:0,duration:.6,ease:'elastic.out(1.2,.3)'});return}
-  var v=form.elements,p=PK[v.package.value],m=["Hi Motosaka, I'd like to book my bike in.",'','Name: '+v.name.value.trim(),'Bike: '+v.bike.value.trim(),'Package: '+(p?p.n+' ('+p.p+')':'Not sure yet, please advise')];if(v.when.value.trim())m.push('Preferred day: '+v.when.value.trim());
+  if(bad.length){err.textContent=bad.length>1?'Please add your name and motorcycle model.':bad[0].name==='name'?'Please add your name.':'Please add your motorcycle model.';bad[0].focus();if(!calm)gsap.fromTo(bad,{x:-7},{x:0,duration:.6,ease:'elastic.out(1.2,.3)'});return}
+  var v=form.elements,p=PK[v.package.value],m=["Hi Motosaka, I would like to book a detailing appointment.",'','Name: '+v.name.value.trim(),'Motorcycle: '+v.bike.value.trim(),'Package: '+(p?p.n+' ('+p.p+')':'Not sure yet, please advise')];if(v.when.value.trim())m.push('Preferred day: '+v.when.value.trim());
   var u='https://wa.me/60124058765?text='+encodeURIComponent(m.join('\n'));window.__lastWa=u;window.open(u,'_blank','noopener')});
 
 /* phone booking bar: from the packages until the closing call to action */

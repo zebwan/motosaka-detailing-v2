@@ -2,21 +2,23 @@
 """Generates index.html from content.py.  Run:  python3 build.py"""
 import html, re
 from content import (BRAND, NAV, MENU, MENU_FOOT, HERO, INTRO, WORK, PROCESS, EXHAUST, REELS,
-                     PACKAGES, FAQ, TEAM, REVIEWS, AFTERCARE, CONTACT, FOOTER)
+                     PACKAGES, FAQ, SERVICES, REVIEWS, AFTERCARE, CONTACT, FOOTER)
 
 e = lambda s: html.escape(str(s), quote=True)
+import wording as T, time
 from urllib.parse import quote
 
 WA_BASE = f"https://wa.me/{BRAND['phone_raw']}?text="
 WA = WA_BASE + quote(BRAND['wa_text'])
+WA_PHOTO = WA_BASE + quote(T.WA_PHOTO)
 
 
 def WA_PKG(name, price, duration):
     """Booking link that tells the studio exactly which treatment was tapped."""
-    msg = (f"Hi Motosaka, I'd like to book the {name} package.\n"
-           f"Listed price: {price}\n"
-           f"Listed duration: {duration}\n"
-           f"My bike: ")
+    msg = (f"Hi Motosaka, I would like to book the {name} package.\n"
+           f"Price: {price}\n"
+           f"Time: {duration}\n"
+           f"My motorcycle: ")
     return e(WA_BASE + quote(msg))
 
 
@@ -34,16 +36,15 @@ def accent(text):
     return re.sub(r'\*(.+?)\*', lambda m: f'<em>{e(m.group(1))}</em>', e(text)).replace('*', '')
 
 
-def head_rail(label, index, headline, body, note=None, counter=None, anchor=None):
+def head_rail(label, headline, body, note=None, anchor=None):
     aid = f' id="{anchor}"' if anchor else ''
     return f'''
   <div class="rail reveal"{aid}>
-    <div class="rail-l"><span class="rail-label">{e(label)}</span><span class="rail-index">{e(index)}</span></div>
+    <div class="rail-l"><span class="rail-label">{e(label)}</span></div>
     <div class="rail-m"><h2 class="h2">{e(headline)}</h2></div>
     <div class="rail-r">
       <p class="body">{e(body)}</p>
       {f'<p class="micro-note">{e(note)}</p>' if note else ''}
-      {f'<span class="counter">{e(counter)}</span>' if counter else ''}
     </div>
   </div>'''
 
@@ -54,6 +55,7 @@ ARROW = ('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">'
 
 
 def status_link(text, href):
+    if href == f'https://wa.me/{T.WA}': href = WA_PHOTO
     ext = ' target="_blank" rel="noopener"' if href.startswith('http') else ''
     return f'''
   <a class="status-link reveal" href="{e(href)}"{ext}>
@@ -107,7 +109,7 @@ NAVBAR = f'''
     </a>
     <nav class="site-nav" aria-label="Primary">{nav_links}</nav>
     <a class="btn btn-accent site-head-cta" href="{WA}" target="_blank" rel="noopener">
-      {PHONE_SVG}<span>Book Appointment</span></a>
+      {PHONE_SVG}<span>{e(T.B_BOOK_SHORT)}</span></a>
     <button class="site-burger" id="burger" type="button" aria-label="Open menu"
             aria-expanded="false" aria-controls="menu">{BIKE_SVG}</button>
   </div>
@@ -195,7 +197,7 @@ tiles = ''.join(f'''
 
 WORK_HTML = f'''
 <section class="sec" id="work-sec">
-{head_rail(WORK['label'], WORK['index'], WORK['headline'], WORK['body'], WORK['note'], WORK['counter'], 'work')}
+{head_rail(WORK['label'], WORK['headline'], WORK['body'], WORK['note'], 'work')}
   <div class="w-grid">
     <a class="w-feature reveal" href="#packages">
       <img src="{e(WORK['feature']['img'])}" alt="{e(WORK['feature']['title'])}" loading="lazy" width="760" height="1000">
@@ -225,8 +227,8 @@ WORK_HTML = f'''
 # ════════════════════════════════════════════════════════════ 002 PROCESS
 panels = ''.join(f'''
     <article class="panel{' is-open' if i == 0 else ''}" data-panel="{i}">
-      <button class="panel-head" aria-expanded="{'true' if i == 0 else 'false'}">
-        <span class="panel-num">{e(num)}</span>
+      <button class="panel-head" aria-label="{e(title)}" aria-expanded="{'true' if i == 0 else 'false'}">
+        <span class="panel-num" aria-hidden="true"></span>
         <span class="panel-arrow">{ARROW}</span>
       </button>
       <div class="panel-body">
@@ -239,15 +241,12 @@ panels = ''.join(f'''
         </div>
       </div>
       <span class="panel-label">{e(title)}</span>
-    </article>''' for i, (num, title, body, img) in enumerate(PROCESS['panels']))
-
-foot = ''.join(f'<div><b>{e(a)}</b><i>{e(b)}</i></div>' for a, b in PROCESS['footnote'])
+    </article>''' for i, (title, body, img) in enumerate(PROCESS['panels']))
 
 PROCESS_HTML = f'''
 <section class="sec" id="process-sec">
-{head_rail(PROCESS['label'], PROCESS['index'], PROCESS['headline'], PROCESS['body'], PROCESS['note'], PROCESS['counter'], 'process')}
+{head_rail(PROCESS['label'], PROCESS['headline'], PROCESS['body'], PROCESS['note'], 'process')}
   <div class="reveal"><div class="panels">{panels}</div></div>
-  <div class="proc-foot reveal">{foot}</div>
 {status_link(*PROCESS['cta'])}
 </section>'''
 
@@ -260,7 +259,6 @@ ex_cards = ''.join(f'''
           <figure><video src="{e(a)}" muted loop playsinline preload="none"></video><figcaption>After</figcaption></figure>
         </div>
         <div class="ex-meta">
-          <span class="stack-count">{str(i + 1).zfill(2)} <i>/</i> {str(len(EXHAUST['sets'])).zfill(2)}</span>
           <h3 class="h3">{e(name)}</h3>
           <p class="body">{e(desc)}</p>
         </div>
@@ -271,7 +269,7 @@ spec = ''.join(f'<div><b>{e(a)}</b><i>{e(b)}</i></div>' for a, b in EXHAUST['spe
 
 EXHAUST_HTML = f'''
 <section class="sec" id="exhaust-sec">
-{head_rail(EXHAUST['label'], EXHAUST['index'], EXHAUST['headline'], EXHAUST['body'], anchor='exhaust')}
+{head_rail(EXHAUST['label'], EXHAUST['headline'], EXHAUST['body'], anchor='exhaust')}
   <div class="stack" data-stack="exhaust">{ex_cards}</div>
   <div class="proc-foot reveal">{spec}</div>
 {status_link(*EXHAUST['cta'])}
@@ -285,7 +283,7 @@ clips = ''.join(f'''
 
 REELS_HTML = f'''
 <section class="sec" id="reels-sec">
-{head_rail(REELS['label'], REELS['index'], REELS['headline'], REELS['body'], anchor='reels')}
+{head_rail(REELS['label'], REELS['headline'], REELS['body'], anchor='reels')}
   <div class="reels-marquee reveal" aria-hidden="true">
     <div class="mq-track" data-speed="26">{clips}{clips}</div>
   </div>
@@ -300,7 +298,6 @@ for i, p in enumerate(PACKAGES['plans']):
     <article class="plan{' is-featured' if p['featured'] else ''} reveal" style="--d:{(i % 3) * 80}ms">
       <div class="plan-media">
         <img src="{e(p['img'])}" alt="{e(p['name'])}" loading="lazy" width="1100" height="887">
-        <span class="plan-kicker">{e(p['kicker'])}</span>
       </div>
       <div class="plan-body">
         <h3 class="plan-name">{e(p['name'])}</h3>
@@ -319,7 +316,7 @@ for i, p in enumerate(PACKAGES['plans']):
 
 PACKAGES_HTML = f'''
 <section class="sec" id="packages-sec">
-{head_rail(PACKAGES['label'], PACKAGES['index'], PACKAGES['headline'], PACKAGES['body'], PACKAGES['note'], anchor='packages')}
+{head_rail(PACKAGES['label'], PACKAGES['headline'], PACKAGES['body'], PACKAGES['note'], anchor='packages')}
   <div class="plans">{plans}</div>
 {status_link(*PACKAGES['cta'])}
 </section>'''
@@ -333,13 +330,13 @@ faqs = ''.join(f'''
 
 FAQ_HTML = f'''
 <section class="sec" id="faq-sec">
-{head_rail(FAQ['label'], FAQ['index'], FAQ['headline'], FAQ['body'], anchor='faq')}
+{head_rail(FAQ['label'], FAQ['headline'], FAQ['body'], anchor='faq')}
   <div class="faq-grid">
     <div class="faq-col reveal">{faqs}</div>
     <aside class="faq-aside reveal">
       <h3 class="h3">{e(FAQ['aside']['title'])}</h3>
       <p class="body">{e(FAQ['aside']['body'])}</p>
-      <a class="btn btn-accent" href="{WA}" target="_blank" rel="noopener">
+      <a class="btn btn-accent" href="{WA_PHOTO}" target="_blank" rel="noopener">
         <span>{e(FAQ['aside']['cta'])}</span>{ARROW}</a>
     </aside>
   </div>
@@ -350,24 +347,22 @@ FAQ_HTML = f'''
 
 # ═══════════════════════════════════════════════════════════════ 007 TEAM
 members = ''.join(f'''
-    <article class="stack-card tm-card" style="--i:{i};--n:{len(TEAM['members'])}">
+    <article class="stack-card tm-card" style="--i:{i};--n:{len(SERVICES['items'])}">
       <div class="tm-inner">
-        <div class="tm-photo"><img src="{e(img)}" alt="" loading="lazy" width="800" height="800"></div>
+        <div class="tm-photo"><img src="{e(img)}" alt="{e(name)}" loading="lazy" width="800" height="1000"></div>
         <div class="tm-body">
-          <span class="stack-count">{str(i + 1).zfill(2)} <i>/</i> {str(len(TEAM['members'])).zfill(2)}</span>
           <h3 class="h3">{e(name)}</h3>
           <p class="tm-role">{e(role)}</p>
           <p class="body">{e(bio)}</p>
-          <span class="micro tm-note">{e(TEAM['placeholder_note'])}</span>
         </div>
       </div>
-    </article>''' for i, (name, role, bio, img) in enumerate(TEAM['members']))
+    </article>''' for i, (name, role, bio, img) in enumerate(SERVICES['items']))
 
-TEAM_HTML = f'''
-<section class="sec" id="team-sec">
-{head_rail(TEAM['label'], TEAM['index'], TEAM['headline'], TEAM['body'], anchor='team')}
+SERVICES_HTML = f'''
+<section class="sec" id="services-sec">
+{head_rail(SERVICES['label'], SERVICES['headline'], SERVICES['body'], anchor='services')}
   <div class="stack tm-stack" data-stack="team">{members}</div>
-{status_link(*TEAM['cta'])}
+{status_link(*SERVICES['cta'])}
 </section>'''
 
 # ════════════════════════════════════════════════════════════ 008 REVIEWS
@@ -385,11 +380,11 @@ row_b = ''.join(rv_card(*r) for r in REVIEWS['items'][_half:])
 
 REVIEWS_HTML = f'''
 <section class="sec" id="reviews-sec">
-{head_rail(REVIEWS['label'], REVIEWS['index'], REVIEWS['headline'], REVIEWS['body'], anchor='reviews')}
+{head_rail(REVIEWS['label'], REVIEWS['headline'], REVIEWS['body'], anchor='reviews')}
   <div class="rv-rating reveal">
     <b>{e(REVIEWS['rating'])}</b>
     <span class="rv-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-    <span class="micro">Rated by riders who value finish, care, and attention to detail.</span>
+    <span class="micro">92 reviews on Google</span>
   </div>
   <div class="rv-rails">
     <div class="rv-rail"><div class="mq-track" data-speed="26">{row_a}{row_a}</div></div>
@@ -407,8 +402,7 @@ for i, c in enumerate(AFTERCARE['cards']):
     <article class="ac-card reveal" style="--d:{i * 90}ms">
       <div class="ac-stage"><img src="{e(c['img'])}" alt="{e(c['title'])}" loading="lazy"></div>
       <div class="ac-body">
-        <span class="micro">{e(c['kicker'])}</span>
-        <h3 class="h3">{e(c['title'])}</h3>
+                <h3 class="h3">{e(c['title'])}</h3>
         <p class="ac-lede">{e(c['lede'])}</p>
         <p class="small">{e(c['body'])}</p>
         <div class="ac-meta">{meta}</div>
@@ -418,7 +412,7 @@ for i, c in enumerate(AFTERCARE['cards']):
 
 AFTERCARE_HTML = f'''
 <section class="sec" id="aftercare-sec">
-{head_rail(AFTERCARE['label'], AFTERCARE['index'], AFTERCARE['headline'], AFTERCARE['body'], anchor='aftercare')}
+{head_rail(AFTERCARE['label'], AFTERCARE['headline'], AFTERCARE['body'], anchor='aftercare')}
   <div class="ac-grid">{cards}</div>
 {status_link(*AFTERCARE['cta'])}
 </section>'''
@@ -430,8 +424,8 @@ fields = ''.join(f'''
                  for n, t, ph, req in CONTACT['form_fields'])
 
 pkg_opts = ''.join(
-    f'<option value="{e(p["name"])} — {e(p["prefix"] + " " if p["prefix"] else "")}{e(p["price"])} '
-    f'({e(p["duration"])})">{e(p["name"])} — {e(p["prefix"] + " " if p["prefix"] else "")}{e(p["price"])}</option>'
+    f'<option value="{e(p["name"])}, {e(p["prefix"] + " " if p["prefix"] else "")}{e(p["price"])} '
+    f'({e(p["duration"])})">{e(p["name"])}, {e(p["prefix"] + " " if p["prefix"] else "")}{e(p["price"])}</option>'
     for p in PACKAGES['plans'])
 
 offers = ''.join(f'<li>{e(o)}</li>' for o in CONTACT['offers'])
@@ -459,10 +453,8 @@ CONTACT_HTML = f'''
             {pkg_opts}
           </select>
         </label>
-        <label class="field"><span class="sr-only">{e(CONTACT['form_message'])}</span>
-          <textarea name="message" rows="4" placeholder="{e(CONTACT['form_message'])}"></textarea></label>
         <button class="btn btn-accent ct-submit" type="submit"><span>{e(CONTACT['submit'])}</span>{ARROW}</button>
-        <p class="ct-legal">{e(CONTACT['legal'])} It opens WhatsApp to {e(BRAND['phone_display'])} with your details filled in.</p>
+        <p class="ct-legal">{e(CONTACT['legal'])}</p>
       </form>
     </div>
   </div>
@@ -483,18 +475,15 @@ FOOTER_HTML = f'''
     </div>
     {cols}
     <div class="ft-col ft-contact">
-      <span class="micro">Studio</span>
+      <span class="micro">Contact</span>
       <a href="tel:+{e(BRAND['phone_raw'])}">{e(BRAND['phone_display'])}</a>
       <a href="mailto:{e(BRAND['email'])}">{e(BRAND['email'])}</a>
-      <p class="small">{e(BRAND['address_l1'])}<br>{e(BRAND['address_l2'])}<br>{e(BRAND['address_l3'])}</p>
+      <p class="small">{e(T.PLACE)}<br>By appointment</p>
     </div>
     <div class="ft-news">
-      <span class="micro">{e(FOOTER['newsletter_title'])}</span>
-      <p class="small">{e(FOOTER['newsletter_body'])}</p>
-      <form class="ft-form" novalidate>
-        <input type="email" name="email" placeholder="Your Email" aria-label="Your Email">
-        <button class="round-btn sm" type="submit" aria-label="Subscribe">{ARROW}</button>
-      </form>
+      <span class="micro">{e(T.CT_K)}</span>
+      <p class="small">{e(T.CT_P)}</p>
+      <a class="btn btn-accent" href="{WA}" target="_blank" rel="noopener"><span>{e(T.B_WA)}</span>{ARROW}</a>
     </div>
   </div>
   <div class="ft-word" aria-hidden="true"><img src="assets/img/logo-lg.webp" alt="" width="2000" height="777"></div>
@@ -502,6 +491,7 @@ FOOTER_HTML = f'''
 </footer>'''
 
 # ══════════════════════════════════════════════════════════════════ PAGE
+V = int(time.time())
 PAGE = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -518,7 +508,7 @@ PAGE = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=1228">
+<link rel="stylesheet" href="assets/css/style.css?v={V}">
 </head>
 <body>
 <a class="skip" href="#work">Skip to content</a>
@@ -530,9 +520,9 @@ PAGE = f'''<!doctype html>
 {PROCESS_HTML}
 {EXHAUST_HTML}
 {REELS_HTML}
+{SERVICES_HTML}
 {PACKAGES_HTML}
 {FAQ_HTML}
-{TEAM_HTML}
 {REVIEWS_HTML}
 {AFTERCARE_HTML}
 </main>
@@ -542,7 +532,7 @@ PAGE = f'''<!doctype html>
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"
     stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v={V}"></script>
 </body>
 </html>'''
 

@@ -598,7 +598,7 @@ h1,h2,h3,p{margin:0}
 .rv-av{display:block;object-fit:cover;width:40px;height:40px;flex:none;border-radius:50%;
   background:var(--surface-3);font-size:12px;font-weight:500;color:var(--text-2)}
 .rv-by b{font-size:13px;font-weight:500;letter-spacing:-.02em;color:var(--text);line-height:1.2}
-.rv-by i{font-style:normal;font-size:11px;color:var(--text-4);line-height:1.2}
+.rv-by i{font-style:normal;font-size:12px;color:var(--text-4);line-height:1.2}
 .rv-meta{display:flex;flex-direction:column;min-width:0}
 
 /* ═════════════════════════════════════════════════════ 009 · AFTERCARE */
@@ -844,3 +844,5 @@ h1,h2,h3,p{margin:0}
   .hero-particles{display:none}
   .mq-track{transform:none !important}
 }
+
+.w-feature-body .small,.w-wide-body .small{padding-right:60px}

@@ -1,389 +1,115 @@
 # -*- coding: utf-8 -*-
-"""
-Motosaka Detailing — all site content in one place.
-Edit values here, then run:  python3 build.py
-"""
+"""v2. The wording is shared by v2, v3 and v4: edit wording.py, then run python3 build.py in each version.
+Only the parts that exist in this design alone (process, before and after films, aftercare) are written here."""
+import wording as T
 
-BRAND = {
-    "name": "MOTOSAKA",
-    "full": "MOTOSAKA Detailing",
-    "tagline": "Auto Detailing",
-    "phone_display": "+60 12-405 8765",
-    "phone_raw": "60124058765",
-    "email": "motosakadetailing@gmail.com",
-    "address_l1": "92 Jalan Utama 26, Taman Mutiara Rini",
-    "address_l2": "81300 Skudai, Johor Bahru",
-    "address_l3": "Malaysia",
-    "wa_text": "Hi Motosaka, I'd like to book an appointment for my bike.",
-    "title": "MOTOSAKA Detailing — Premium Motorcycle Detailing in Johor Bahru",
-    "description": ("Refined detailing, paint correction and restoration for motorcycles in Johor Bahru. "
-                    "Thoughtful care, a sharper finish, and a polished presentation from wash to restoration."),
-}
+_wa = f"https://wa.me/{T.WA}"
+BRAND = {"name": "MOTOSAKA", "full": "Motosaka Detailing", "phone_display": T.PHONE, "phone_raw": T.WA, "email": T.MAIL,
+         "wa_text": T.WA_TEXT, "title": T.TITLE, "description": T.DESC}
 
-NAV = [
-    ("Work", "#work"),
-    ("Process", "#process"),
-    ("Packages", "#packages"),
-    ("Reviews", "#reviews"),
-    ("FAQ", "#faq"),
-    ("Contact", "#contact"),
-]
-
-# The full-screen menu: label, href, superscript count (None = no count),
-# and whether it reads as the current place.
-MENU = [
-    ("Home",     "#top",       None, True),
-    ("Work",     "#work",      "19", False),
-    ("Process",  "#process",   "4",  False),
-    ("Packages", "#packages",  "6",  False),
-    ("Reviews",  "#reviews",   "9",  False),
-    ("FAQ",      "#faq",       "8",  False),
-    ("Contact",  "#contact",   None, False),
-]
-
-MENU_FOOT = {
-    "follow_label": "Follow us",
-    "socials": [("Instagram", "https://www.instagram.com/motosakadetailing"),
-                ("WhatsApp", "https://wa.me/60124058765"),
-                ("Email", "mailto:motosakadetailing@gmail.com")],
-    "place": "Johor Bahru",
-    "timezone": "Asia/Kuala_Lumpur",
-}
+NAV = [("Services", "#services"), ("Packages", "#packages"), ("Our work", "#work"), ("Reviews", "#reviews"), ("FAQ", "#faq"), ("Contact", "#contact")]
+# label, href, small count (None = no count), reads as the current place
+MENU = [("Home", "#top", None, True)] + [(t, h, None, False) for t, h in NAV]
+MENU_FOOT = {"follow_label": "Follow us", "socials": [("Instagram", T.IG), ("TikTok", T.TT), ("WhatsApp", _wa)],
+             "place": "Johor Bahru", "timezone": "Asia/Kuala_Lumpur"}
 
 HERO = {
-    "slogan_1": "You ride,",
-    "slogan_2": "we refine.",
-    # words wrapped in * render in the accent (white) weight
-    "headline": "— Refined care for *bikes* of *distinction*.",
-    "cta_title": "See the standard",
-    "cta_sub": "Appointment-only, so every bike gets the time it needs.",
-    "cta_label": "Book Appointment",
-    "stats": [
-        ("5.0", "", "Google rating", "From riders across Johor"),
-        ("RM50", "", "Starting price", "Premium Plus+ upkeep"),
-    ],
-    "card_title": "Signature Treatment",
-    "card_sub": "// Most requested",
-    "card_video": "assets/video/reel2.mp4",
+    "slogan_1": T.FACTS[1], "slogan_2": T.FACTS[2],
+    "headline": "Premium *motorcycle detailing* in Johor Bahru",      # words wrapped in * are white
+    "cta_title": "Motosaka Detailing", "cta_sub": T.LEAD, "cta_label": T.B_WA,
+    "stats": [("5.0", "", "Google rating", "92 reviews"), ("RM50", "", "Starting price", "Premium Plus+")],
+    "card_title": T.PACKAGES[1][1], "card_sub": T.PACKAGES[1][4], "card_video": "assets/video/reel2.mp4",
 }
+INTRO = T.ABOUT
 
-INTRO = ("Quiet precision, considered care, and a finish that speaks for itself. "
-         "MOTOSAKA Detailing is built for riders who value finish, condition, and quiet "
-         "attention to detail. Every appointment is handled with a more deliberate approach, "
-         "allowing each motorcycle to leave cleaner, sharper, and unmistakably better kept.")
-
-# ---------------------------------------------------------------- 001 WORK
 WORK = {
-    "label": "Our Work",
-    "index": "001",
-    "headline": "A closer look at the finish.",
-    "body": ("Selected details, completed work, and the kind of presentation "
-             "riders notice immediately in person."),
-    "note": "Every bike is photographed after handover, never staged before the work is done.",
-    "counter": "19 / 19",
-    "feature": {
-        "kicker": "Featured Work",
-        "title": "Level 3 Correction",
-        "body": ("Three-stage paint correction with engine bay detailing. Targets swirls, "
-                 "marks and light scratching for roughly 80% to 95% correction."),
-        "img": "assets/img/gallery5.webp",
-    },
-    "wide": {
-        "kicker": "The Standard",
-        "title": "Measured work, better-kept rides",
-        "body": ("A complete system of treatments that adapt to the condition and "
-                 "character of the motorcycle in front of us."),
-        "img": "assets/img/gallery12.webp",
-    },
-    "tiles": [
-        ("Wheels & Forks", "assets/img/gallery1.webp"),
-        ("Engine Bay", "assets/img/gallery3.webp"),
-        ("Paintwork", "assets/img/gallery9.webp"),
-        ("Metalwork", "assets/img/gallery11.webp"),
-        ("Cockpit", "assets/img/gallery16.webp"),
-        ("Finish", "assets/img/gallery18.webp"),
-    ],
-    "marquee": "Appointment-only detailing in Johor Bahru",
-    "cta": ("View the full gallery", "#work"),
+    "label": T.WK_K, "headline": " ".join(T.WK_H), "body": T.WK_P, "note": "",
+    "feature": {"kicker": T.PACKAGES[3][1], "title": T.SERVICES[2][3], "body": T.SERVICES[2][4], "img": "assets/img/gallery5.webp"},
+    "wide": {"kicker": T.PACKAGES[0][1], "title": T.SERVICES[0][3], "body": T.SERVICES[0][4], "img": "assets/img/gallery12.webp"},
+    "tiles": [("Race replica", "assets/img/gallery1.webp"), ("Cafe racer", "assets/img/gallery4.webp"), ("Sport bike", "assets/img/gallery7.webp"),
+              ("Adventure bike", "assets/img/gallery11.webp"), ("Vintage scooter", "assets/img/gallery14.webp"), ("Superbike", "assets/img/gallery10.webp")],
+    "marquee": "Motorcycle detailing in Johor Bahru", "cta": ("More on Instagram", T.IG),
 }
 
-# ------------------------------------------------------------- 002 PROCESS
 PROCESS = {
-    "label": "Our Process",
-    "index": "002",
-    "headline": "A more deliberate process.",
-    "body": ("Each appointment begins with the condition of the bike, then moves through "
-             "the right sequence of preparation, refinement, and finishing."),
-    "note": "Nothing is rushed. From first rinse to final wipe-down, each stage is carried out with patience and intent.",
-    "counter": "4 / 4",
+    "label": "Our process", "headline": "How we detail your motorcycle",
+    "body": "We wash every motorcycle, correct the paint and protect the finish, by appointment.", "note": "",
     "panels": [
-        ("01", "Assessment",
-         "We assess condition, surfaces, and the areas that require a gentler or more corrective approach before anything is touched.",
-         "assets/img/gallery2.webp"),
-        ("02", "Cleanse & Prepare",
-         "The bike is washed and prepared properly so that all the work which follows sits on a genuinely clean foundation.",
-         "assets/img/gallery6.webp"),
-        ("03", "Refine Where Needed",
-         "Paint, trim, and metalwork are treated according to condition, for a result that reads noticeably cleaner in person.",
-         "assets/img/gallery13.webp"),
-        ("04", "Protect & Finish",
-         "Protection is applied and a final detailing pass brings everything together with a more composed, presentable finish.",
-         "assets/img/gallery17.webp"),
+        ("Inspection", "We check the paint, metal and leather first, then confirm the right treatment and the price.", "assets/img/gallery2.webp"),
+        ("Snow foam wash", T.SERVICES[0][4], "assets/img/gallery6.webp"),
+        ("Paint correction", T.SERVICES[2][4], "assets/img/gallery13.webp"),
+        ("Wax protection", "A wax, sealant or ceramic layer is applied, depending on the package you choose.", "assets/img/gallery17.webp"),
     ],
-    "footnote": [("Assess", "condition"), ("Cleanse", "prepare"), ("Refine", "correct"), ("Protect", "finish")],
-    "cta": ("Questions about our process? We're here to help.", "#contact"),
+    "cta": (T.B_PHOTO, _wa),
 }
 
-# ------------------------------------------------------------- 003 EXHAUST
 EXHAUST = {
-    "label": "Exhaust Revival",
-    "index": "003",
-    "headline": "Exhausts, brought back to life.",
-    "body": ("A closer look at restored metalwork, cleaner surfaces, and the kind of "
-             "finish that shows immediately."),
-    "sets": [
-        ("Set 01", "Exhaust cleaning comparison, before and after refinement.",
-         "assets/video/exhaustbefore1.mp4", "assets/video/exhaustafter1.mp4"),
-        ("Set 02", "Built-up dullness removed for a noticeably cleaner, brighter finish.",
-         "assets/video/exhaustbefore2.mp4", "assets/video/exhaustafter2.mp4"),
-        ("Set 03", "Another before-and-after result showing restored metalwork clarity.",
-         "assets/video/exhaustbefore3.mp4", "assets/video/exhaustafter3.mp4"),
-    ],
-    "spec": [("Advanced", "metal refinement"), ("Stainless", "chrome & titanium"),
-             ("Oxidation", "and heat staining"), ("Gold Class", "treatment included")],
-    "cta": ("Ask about exhaust enhancement", "#contact"),
+    "label": T.SERVICES[4][1], "headline": T.SERVICES[4][3], "body": T.SERVICES[4][4],
+    "sets": [("Before and after polishing", "Oxidation and heat stains treated across the headers.", "assets/video/exhaustbefore1.mp4", "assets/video/exhaustafter1.mp4"),
+             ("Dull metal, brightened", "Built-up residue removed for a cleaner, brighter finish.", "assets/video/exhaustbefore2.mp4", "assets/video/exhaustafter2.mp4"),
+             ("Shine restored", "Refined by hand and machine until the metal reflects again.", "assets/video/exhaustbefore3.mp4", "assets/video/exhaustafter3.mp4")],
+    "spec": [("From RM550", T.PACKAGES[4][1]), ("4 to 5 hours", "Time needed"), ("Metals", "Stainless steel, chrome or titanium"), ("Included", "Gold Class Detail")],
+    "cta": (T.B_BOOK, "#contact"),
 }
 
-# --------------------------------------------------------------- 004 REELS
 REELS = {
-    "label": "Behind The Work",
-    "index": "004",
-    "headline": "A closer look at our work in motion.",
-    "body": "A moving showcase of the process, the pace, and the hands behind the finish.",
-    "clips": ["assets/video/reel1.mp4", "assets/video/reel2.mp4", "assets/video/reel3.mp4",
-              "assets/video/reel4.mp4", "assets/video/reel5.mp4", "assets/video/reel6.mp4"],
-    "cta": ("Follow the work on Instagram", "https://www.instagram.com/motosakadetailing"),
+    "label": "Inside the studio", "headline": "Motorcycle detailing in progress", "body": T.LEAD,
+    "clips": [f"assets/video/reel{i}.mp4" for i in range(1, 7)], "cta": ("Follow our work on Instagram", T.IG),
 }
 
-# ------------------------------------------------------------ 005 PACKAGES
+_img = ["premiumplus", "signaturestandard", "goldclass", "level3correction", "signatureexhaust", "bespokefull"]
 PACKAGES = {
-    "label": "Packages",
-    "index": "005",
-    "headline": "A considered range of treatments.",
-    "body": ("A considered range of treatments for cleaner finishes, sharper presentation, "
-             "and better-kept rides."),
-    "note": "Pricing is per session. Correction and restoration work is quoted after assessment.",
-    "plans": [
-        {"kicker": "Regular upkeep", "name": "Premium Plus+", "price": "RM50", "prefix": "",
-         "blurb": "Essential upkeep with a cleaner, more polished finish.",
-         "duration": "45 min – 1 hour", "img": "assets/img/svc-premiumplus.webp",
-         "features": ["pH-neutral wash with snow foam", "Wheels, chain and key areas carefully cleaned",
-                      "Hand-dried with ceramic wax finish", "Leather conditioning and engine dressing"],
-         "cta": "Reserve Premium Plus+", "featured": False},
-        {"kicker": "Most requested", "name": "Signature Treatment", "price": "RM80", "prefix": "",
-         "blurb": "A more complete treatment with added depth, refinement, and protection.",
-         "duration": "1 – 1 hour 45 min", "img": "assets/img/svc-signaturestandard.webp",
-         "features": ["Builds on the Premium Plus+ foundation", "Exterior sealant and focused grooming work",
-                      "Leather restoration option, where suitable", "Cleansing paste and final presentation finish"],
-         "cta": "Reserve Signature Treatment", "featured": True},
-        {"kicker": "Gloss-focused finish", "name": "Gold Class Detail", "price": "RM150", "prefix": "",
-         "blurb": "For riders who prefer a richer gloss and a more dressed finish.",
-         "duration": "1 – 2 hours", "img": "assets/img/svc-goldclass.webp",
-         "features": ["Builds on Premium Plus+ and Signature Treatment", "Gold Class wash shampoo & conditioner",
-                      "Deeper wheel cleansing", "Gold Class Carnauba wax finish"],
-         "cta": "Reserve Gold Class Detail", "featured": False},
-        {"kicker": "Corrective refinement", "name": "Level 3 Correction Detail", "price": "RM350", "prefix": "From",
-         "blurb": "For paintwork that calls for serious refinement and restored clarity.",
-         "duration": "4 – 5 hours", "img": "assets/img/svc-level3correction.webp",
-         "features": ["Three-stage paint correction", "Engine bay detailing",
-                      "Targets swirls, marks and light scratching", "Approx. 80% to 95% correction"],
-         "cta": "Request Consultation", "featured": False},
-        {"kicker": "Metal refinement", "name": "Signature Exhaust Enhancement", "price": "RM550", "prefix": "From",
-         "blurb": "A focused treatment to restore depth and lustre to tired metalwork.",
-         "duration": "4 – 5 hours", "img": "assets/img/svc-signatureexhaust.webp",
-         "features": ["Advanced metal refinement", "Suitable for stainless steel, chrome or titanium",
-                      "Addresses oxidation and heat staining", "Includes Gold Class Treatment"],
-         "cta": "Request Consultation", "featured": False},
-        {"kicker": "Extensive restoration", "name": "Bespoke Full Restoration", "price": "RM1200", "prefix": "From",
-         "blurb": "An extensive restoration service for neglected machines and special projects.",
-         "duration": "1 – 2 days", "img": "assets/img/svc-bespokefull.webp",
-         "features": ["Deep cleansing of difficult-to-reach areas", "Careful removal of selected panels and covers",
-                      "Paint correction and ceramic protection", "Includes Gold Class Treatment"],
-         "cta": "Request Consultation", "featured": False},
-    ],
-    "cta": ("Not sure which package fits? Ask us.", "#contact"),
+    "label": T.PK_K, "headline": " ".join(T.PK_H), "body": T.PK_P, "note": "",
+    "plans": [{"name": n, "price": p, "prefix": "From" if f else "", "blurb": line, "duration": t, "img": f"assets/img/svc-{im}.webp",
+               "features": inc, "cta": T.B_BOOK_SHORT, "featured": k == "signature"} for (k, n, p, f, line, t, inc), im in zip(T.PACKAGES, _img)],
+    "cta": (T.HELP_H + " " + T.B_PHOTO, _wa),
 }
 
-# ----------------------------------------------------------------- 006 FAQ
 FAQ = {
-    "label": "Questions & Answers",
-    "index": "006",
-    "headline": "A few details riders usually ask about.",
-    "body": "Simple answers to the things riders check before booking their first appointment.",
-    "items": [
-        ("Which package suits my bike best?",
-         "For regular upkeep, Premium Plus+ is a strong place to start. For a more complete finish with added "
-         "refinement and protection, Signature Treatment is usually the preferred option."),
-        ("How long does each service usually take?",
-         "Timing depends on the level of work. Maintenance packages are usually completed within one to two hours, "
-         "while correction or restoration work may require several hours or up to two days."),
-        ("Do I need to book first?",
-         "Yes. All work is appointment-based so each motorcycle can be given the proper time and attention."),
-        ("Do you work on used bikes and paint correction?",
-         "Yes. Pre-owned bikes, neglected finishes, and paint correction requests can be assessed privately based "
-         "on condition and the result you want."),
-        ("Is ceramic protection included in every package?",
-         "Not in every package. Ceramic protection is usually recommended where the level of correction or "
-         "restoration calls for it."),
-        ("What makes Signature Treatment different?",
-         "It moves beyond routine upkeep with a more complete combination of finish work, protection, grooming, "
-         "and presentation detailing."),
-        ("How does the loyalty card work?",
-         "Each return visit earns a stamp, with rewards unlocked over time. Final reward tiers can be tailored as "
-         "the programme develops."),
-        ("How do I book through WhatsApp?",
-         "Simply tap any booking button on the site. A prefilled message will open so your enquiry can be sent in seconds."),
-    ],
-    "aside": {
-        "title": "Still have a question?",
-        "body": ("Every bike arrives in a different condition. Send a photo and a short note, and we will tell you "
-                 "honestly what it needs — and what it does not."),
-        "cta": "Let's have a chat",
-    },
-    "marquee": "refined care for bikes of distinction —",
+    "label": T.FQ_K, "headline": " ".join(T.FQ_H), "body": T.FQ_P, "items": T.FAQ_FLAT,
+    "aside": {"title": T.HELP_H, "body": T.HELP_P, "cta": T.B_PHOTO},
+    "marquee": "Motorcycle detailing in Johor Bahru \u00b7 ",
 }
 
-# ---------------------------------------------------------------- 007 TEAM
-# PLACEHOLDER CONTENT — awaiting real team details and photographs from Motosaka.
-TEAM = {
-    "label": "Meet the Team",
-    "index": "007",
-    "headline": "Get to know the hands behind the finish.",
-    "body": "Makers, thinkers, and problem-solvers who care about how a bike leaves the unit.",
-    "placeholder_note": "Placeholder — team details and photographs to be supplied.",
-    "members": [
-        ("Lorem Ipsum", "Dolor Sit Amet",
-         "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et "
-         "dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip "
-         "ex ea commodo consequat.", "assets/img/team1.webp"),
-        ("Consectetur Adipiscing", "Elit Sed Do",
-         "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. "
-         "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est "
-         "laborum sed ut perspiciatis.", "assets/img/team2.webp"),
-        ("Eiusmod Tempor", "Incididunt Labore",
-         "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam "
-         "rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt.",
-         "assets/img/team3.webp"),
-        ("Magna Aliqua", "Ut Enim Ad",
-         "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni "
-         "dolores eos qui ratione voluptatem sequi nesciunt neque porro quisquam est qui dolorem ipsum.",
-         "assets/img/team4.webp"),
-        ("Minim Veniam", "Quis Nostrud",
-         "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia "
-         "non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.",
-         "assets/img/team5.webp"),
-        ("Exercitation Ullamco", "Laboris Nisi",
-         "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid "
-         "ex ea commodi consequatur quis autem vel eum iure reprehenderit qui in ea voluptate velit esse.",
-         "assets/img/team6.webp"),
-    ],
-    "cta": ("Say hello on WhatsApp", "#contact"),
+_price = {k: (n, ("From " if f else "") + p, t) for k, n, p, f, _, t, _ in T.PACKAGES}
+SERVICES = {
+    "label": T.SV_K, "headline": " ".join(T.SV_H), "body": T.SV_P,
+    "items": [(title, "{1} \u00b7 {0} \u00b7 {2}".format(*_price[k]), text, f"assets/img/sv-{im}.webp")
+              for (k, _, _, title, text), im in zip(T.SERVICES, ["wash", "wheel", "paint", "leather", "exhaust", "restore"])],
+    "cta": (T.B_BOOK, "#contact"),
 }
 
-# ------------------------------------------------------------- 008 REVIEWS
 REVIEWS = {
-    "label": "Google Reviews",
-    "index": "008",
-    "headline": "What riders say after picking up their bikes.",
-    "body": "Rated 5.0 by riders who value finish, care, and attention to detail.",
-    "rating": "5.0",
-    # word for word from Google, checked 28 Dec 2026: name, date shown, picture file, text
-    "items": [
-        ('Mystic Tora', 'a year ago', 'mystic-tora',
-         'I sent my bike in for their Level 3 package and honestly, the results blew me away. My bike came back looking like absolute showroom condition. They dismantled carefully and detailed my exhaust also it came out super shiny and cleaner than I’ve ever seen it. Throughout the whole process, they gave timely updates on the progress, which really shows how trustworthy, transparent, and professional they are.'),
-        ('Xiang Hui', 'a year ago', 'xiang-hui',
-         'Hapek did an outstanding job washing my bike! He’s incredibly detailed and meticulous, making sure every corner is spotless. I honestly don’t think you can find the same level of service anywhere else at this price. I especially love how the engine bay shines after the wash — it looks like new!'),
-        ('Yves Hakim', 'a year ago', 'yves-hakim',
-         'Shoutout to Motosaka for the incredible job on my bike! The detailing was top-notch, every part of the bike looked spotless, polished, and just overall stunning. It honestly felt like I was picking up a brand new ride. On top of that, the person behind Motosaka was incredibly humble and friendly.'),
-        ("uzair a'fifullah", 'a year ago', 'uzair',
-         'Sent my bike for the Level 3 Correction Detail and honestly I’m super happy with the result. My bike looks so clean and glossy, no swirls or scratches visible anymore. Not a single bit of dust left, feels like I just got a brand new bike again.'),
-        ('Dominic Lim', '11 months ago', 'dominic-lim',
-         "I'll let the photos speak for themselves. Great vibes, wonderful quality. The time and effort took by Hapek and his partner, really shows. Thanks once again."),
-        ('Md Shahz', 'a year ago', 'md-shahz',
-         'Affordable and best detailing ever done by a humble and talented guy! He is super friendly, accommodating and detailed in his work. Highly recommended and he basically transformed our bikes to make it look like brand new again!'),
-        ('Iswandy Isa', 'a year ago', 'iswandy-isa',
-         'Motosaka one of the best wash n detailing. Awesome! Never seen or met a superb service like yours. Definitely coming back. One thing I like this home base service, the vibe, chill and relax.'),
-        ('Ronan Keida', 'a year ago', 'ronan-keida',
-         'Brought my bike to Motosaka Detailing, and they did an amazing job! The attention to detail was incredible, every surface looks spotless and the finish is better than when I first got it. Super professional, friendly team, and clearly passionate about what they do.'),
-        ('Noraini Abas', 'a year ago', 'noraini-abas',
-         'i recently sent my bike for detailing and i have to say the results exceeded my expectations. the attention to detail was outstanding and the level of care put into every corner of the bike truly shows his passion and professionalism.'),
-    ],
-    "cta": ("Read every review on Google", "https://www.google.com/search?q=Motosaka+Detailing+Johor+Bahru"),
+    "label": T.RV_K, "headline": " ".join(T.RV_H), "body": T.RV_P, "rating": "5.0",
+    "items": [(n, d, p, full) for n, p, d, _, _, full in T.REVIEWS], "cta": ("Read our Google reviews", T.MAPS),
 }
 
-# ------------------------------------------------------------ 009 AFTERCARE
 AFTERCARE = {
-    "label": "Aftercare & Loyalty",
-    "index": "009",
-    "headline": "Looked after, long after the appointment.",
-    "body": ("Two quiet extras for riders who keep their motorcycles in consistently good order — "
-             "a care kit for the ride after, and a card that rewards the ones who keep coming back."),
+    "label": "Aftercare", "headline": "Care between appointments",
+    "body": "A care kit for the weeks after your visit, and a loyalty card for returning riders.",
     "cards": [
-        {"kicker": "Complimentary Aftercare", "title": "Refresh Care Kit",
-         "lede": "A thoughtful extra, prepared for the ride after.",
-         "body": ("A compact aftercare essential for riders who want their bike to stay cleaner, "
-                  "fresher, and better kept between visits."),
-         "img": "assets/img/carekit.webp", "fit": "contain",
-         "meta": [("Included with", "Gold Class and above"), ("Purpose", "Post-detail refresh & upkeep")],
-         "points": ["Helps maintain a cleaner, fresher feel after regular rides",
-                    "Designed to extend the cared-for finish between visits",
-                    "Compact, useful, and aligned with the Motosaka standard of care"]},
-        {"kicker": "Loyalty", "title": "The Loyalty Card",
-         "lede": "Reserved for returning riders.",
-         "body": ("For those who keep their motorcycles in consistently good order, the loyalty card "
-                  "offers a quieter way to reward repeat visits."),
-         "img": "assets/img/loyalty-back.webp", "fit": "contain",
-         "meta": [("Earn", "One stamp per visit"), ("Unlock", "Free Premium & Signature wash")],
-         "points": ["Each return visit earns a stamp on the card",
-                    "Rewards unlock over time as the card fills",
-                    "Reward tiers can be tailored as the programme develops"]},
+        {"title": "Refresh Care Kit", "lede": "Included with Gold Class Detail and above.",
+         "body": "A compact kit that keeps your motorcycle clean and fresh between appointments.",
+         "img": "assets/img/carekit.webp", "meta": [("Included with", "Gold Class Detail and above"), ("Purpose", "Care after detailing")],
+         "points": ["Keeps the finish cleaner after regular rides", "Compact enough to store at home or on the bike"]},
+        {"title": "Loyalty card", "lede": "For returning riders.",
+         "body": "Collect a stamp at each visit and work towards a complimentary wash.",
+         "img": "assets/img/loyalty-back.webp", "meta": [("Earn", "One stamp per visit"), ("Reward", "Premium and Signature wash")],
+         "points": ["A stamp for every return visit", "Rewards unlock as the card fills"]},
     ],
-    "cta": ("Ask about Gold Class", "#contact"),
+    "cta": (T.B_BOOK, "#contact"),
 }
-
 
 CONTACT = {
-    "label": "Contact",
-    "kicker": "Got a bike, a question, or a project?",
-    "headline": "Let's talk.",
-    "body": ("Every bike arrives in a different condition. Send a photo and a short note and we'll come back to "
-             "you with what it needs — and what it doesn't."),
-    "offer_title": "What we offer",
-    "offers": ["Appointment-only detailing", "Paint correction and restoration",
-               "Exhaust and metalwork refinement", "Aftercare and loyalty rewards"],
-    "form_fields": [("name", "text", "Your Name", True), ("email", "email", "Your Email", True),
-                    ("bike", "text", "Your Bike (make & model)", False)],
-    "form_message": "Tell us about the bike and what you'd like done",
-    "package_label": "Which treatment are you after?",
-    "package_default": "Not sure yet — please advise",
-    "submit": "Send enquiry",
-    "legal": "By submitting, you agree to be contacted about your enquiry.",
-    "socials": [("Instagram", "https://www.instagram.com/motosakadetailing"),
-                ("WhatsApp", "https://wa.me/60124058765"),
-                ("Email", "mailto:motosakadetailing@gmail.com")],
+    "label": T.CT_K, "headline": " ".join(T.CT_H), "body": T.CT_P, "kicker": T.FORM["package"],
+    "offer_title": "Our services", "offers": [s[1] for s in T.SERVICES],
+    "form_fields": [("name", "text", T.FORM["name"], True), ("bike", "text", T.FORM["bike"] + ", for example Yamaha Y16", True), ("when", "text", T.FORM["when"] + " (optional)", False)],
+    "package_label": T.FORM["package"], "package_default": "Not sure yet, please advise", "submit": T.B_SEND, "legal": T.FORM_P,
+    "socials": [("Instagram", T.IG), ("TikTok", T.TT), ("WhatsApp", _wa), ("Email", "mailto:" + T.MAIL)],
 }
 
 FOOTER = {
-    "blurb": ("Refined detailing, correction, and restoration for motorcycles that deserve a more "
-              "considered finish."),
-    "cols": [
-        ("Explore", [("Work", "#work"), ("Process", "#process"), ("Packages", "#packages"),
-                     ("Reviews", "#reviews"), ("FAQ", "#faq")]),
-        ("Studio", [("Aftercare", "#aftercare"), ("The Team", "#team"), ("Contact", "#contact"),
-                    ("WhatsApp", "https://wa.me/60124058765"),
-                    ("Instagram", "https://www.instagram.com/motosakadetailing")]),
-    ],
-    "newsletter_title": "Keep up with the work",
-    "newsletter_body": "Occasional notes on new treatments, availability, and finished builds.",
-    "copyright": "© 2026 Motosaka Detailing. All rights reserved.",
+    "blurb": T.FOOT,
+    "cols": [("On this page", [(t, h) for t, h in NAV]), ("Follow", [("Instagram", T.IG), ("TikTok", T.TT), ("WhatsApp", _wa)])],
+    "copyright": T.COPY,
 }
