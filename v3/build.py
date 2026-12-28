@@ -55,10 +55,10 @@ ctx = dict(V=V, TITLE=TITLE, DESC=DESC, URL=URL, LD=faq_ld, SYMBOL=sym, PIECES=p
   HERO=HERO, HP1=pill(HERO_PILLS[0], 'p1'), HP2=pill(HERO_PILLS[1], 'p2'), HP3=pill(HERO_PILLS[2], 'p3'), RIBBON=rib,
   ABOUT=e(ABOUT), AP=''.join(pill(x, f'a{i}') for i, x in enumerate(ABOUT_PILLS, 1)), SLIDES=slides, CARDS=cards, END=END,
   EP=''.join(pill(x, f'e{i}') for i, x in enumerate(END_PILLS, 1)), LAYERS=layers, REVS=revs, FAQS=faqs, CHIPS=chips, PK=json.dumps(PK),
-  CTA_NAV=cta('Book now', 'data-book'), CTA_HERO=cta('Book your bike', 'data-book', 'big'), CTA_END=cta('Send a photo', f'href="{wa(WA_PHOTO)}" target="_blank" rel="noopener"', 'big'),
+  CTA_NAV=cta('Book now', 'data-book'), CTA_HERO=cta('Book an appointment', 'data-book', 'big'), CTA_END=cta('Send a photo', f'href="{wa(WA_PHOTO)}" target="_blank" rel="noopener"', 'big'),
   CTA_FOOT=cta('Book now', 'data-book'), CTA_MENU=cta('Book now', 'data-book'), CTA_BAR=cta('Book on WhatsApp', f'href="{wa(WA_TEXT)}" target="_blank" rel="noopener"', 'big'),
   CTA_SEND='<button type="submit" class="cta big inv"><span class="cta-fill"></span><span class="cta-t">Send on WhatsApp</span><span class="cta-a">' + ARROW + '</span></button>',
-  H_PK=header('Packages', 'Pick your treatment'), H_SV=header('What we clean', 'Every last bit'), H_RV=header('Google reviews', 'Riders say it better'), H_FQ=header('Good to know', 'Before you book', 'faqh'),
+  H_PK=header('Packages and prices', 'Motorcycle detailing packages'), H_SV=header('Our services', 'Bike wash, polish and restoration'), H_RV=header('Google reviews', 'Customer reviews'), H_FQ=header('Motorcycle detailing FAQ', 'Common questions', 'faqh'),
   WA=wa(WA_TEXT), WAN=WA, IG=IG, TT=TT, MAPS=MAPS, MAIL=MAIL, PHONE=PHONE, AR=ARROW)
 out = re.sub(r'\{\{(\w+)\}\}', lambda m: str(ctx[m[1]]), t)
 open('index.html', 'w').write(out); print('index.html', len(out))
