@@ -93,6 +93,9 @@ reels[0].classList.add('on');
 new IntersectionObserver(function(e){var on=e[0].isIntersecting;reels.forEach(function(r,i){var v=$('video',r);if(on&&!v.src&&!calm&&!save)v.src=v.dataset.src;if(on&&!calm&&!save&&(!phone||i===ri))play(v);else v.pause()});clearInterval(rt);if(on&&!calm&&!save)rt=setInterval(function(){if(phone)reelStep()},3800)},{rootMargin:'30% 0px'}).observe(fr);
 new IntersectionObserver(function(e,o){if(e[0].isIntersecting){loadBike();o.disconnect()}},{rootMargin:'60% 0px'}).observe($('#about'));
 
+/* the package photos wait off to the side, so fetch them before the section arrives */
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){$$('#track img').forEach(function(i){i.loading='eager'});o.disconnect()}},{rootMargin:'250% 0px'}).observe(pk);
+
 /* ---------- FAQ panels ---------- */
 var pw=$('#panels'),pns=$$('.pn'),wideP=function(){return W>=1000};
 function qw(){pw.style.setProperty('--qw',Math.floor((pw.clientWidth-36)*3.4/6.4-48)+'px')}

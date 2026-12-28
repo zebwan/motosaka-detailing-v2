@@ -175,7 +175,7 @@ body{overflow-x:clip}main{overflow-x:clip}
 @media(max-width:479px){
 .h1{font-size:4rem;max-width:6em!important}.h2{text-align:center}.sh{justify-content:center}.sh .lab{display:none}.faqh .lab{display:block;font-size:.8125rem}.faqh .h2{text-align:left}
 .lab.c{font-size:.8125rem}
-.hero{padding-top:6rem}.htx{margin-bottom:4.4rem}.p1{bottom:-2.9rem;left:3%}.p2{top:-2.7rem;right:3%}.p3{bottom:-2.9rem;right:3%}
+.hero{padding-top:6rem}.htx{margin-bottom:4.4rem}.p1{bottom:-2.9rem;left:3%}.p2{top:-2.7rem;right:19%}.p3{bottom:-2.9rem;right:3%}
 .hl{width:4rem;top:60%}.hr{width:7rem;top:60%}.stage{height:20rem}.ba{left:-1.4rem;width:14.8rem;bottom:1.6rem}.bb{right:-1.6rem;width:13.9rem;bottom:.2rem}.rib{margin-top:-1rem}.hcta .cta{margin-top:-1.6rem}
 .abt{font-size:2.2rem;max-width:9.6em}.a1{bottom:-3.2rem;left:4%}.a2{bottom:-6rem;left:30%}.a3{bottom:-3.4rem;right:4%}
 .show{padding:5rem 0}
