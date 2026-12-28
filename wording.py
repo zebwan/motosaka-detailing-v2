@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""ONE set of wording for v2, v3 and v4, so the three can be compared by looks alone.
+"""ONE set of wording for v2, v3, v4 and v5, so the three can be compared by looks alone.
 Edit here, then run build.py in each version."""
 
 WA = "60124058765"
