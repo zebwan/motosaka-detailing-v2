@@ -583,7 +583,7 @@ h1,h2,h3,p{margin:0}
   mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .rv-rail .mq-track{gap:var(--gap);align-items:stretch}
 .rv-card{
-  flex:none;width:clamp(228px,19vw,282px);height:230px;
+  flex:none;width:clamp(228px,19vw,282px);height:246px;
   display:flex;flex-direction:column;gap:8px;
   padding:16px 17px;border:1px solid var(--line);border-radius:12px;
   background:var(--surface);
@@ -595,7 +595,7 @@ h1,h2,h3,p{margin:0}
   display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 .rv-by{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px;
   border-top:1px solid var(--line)}
-.rv-av{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;
+.rv-av{display:block;object-fit:cover;width:40px;height:40px;flex:none;border-radius:50%;
   background:var(--surface-3);font-size:12px;font-weight:500;color:var(--text-2)}
 .rv-by b{font-size:13px;font-weight:500;letter-spacing:-.02em;color:var(--text);line-height:1.2}
 .rv-by i{font-style:normal;font-size:11px;color:var(--text-4);line-height:1.2}
@@ -824,7 +824,7 @@ h1,h2,h3,p{margin:0}
   .plan-media{aspect-ratio:16/9}
   .ac-meta{grid-template-columns:1fr}
   .ac-stage{aspect-ratio:4/3;padding:22px}
-  .rv-card{width:clamp(210px,66vw,250px);height:214px}
+  .rv-card{width:clamp(210px,66vw,250px);height:246px}
 
   .ft-top{grid-template-columns:1fr}
   .ft-brand,.ft-news{grid-column:span 1}

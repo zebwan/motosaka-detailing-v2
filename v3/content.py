@@ -55,15 +55,15 @@ SERVICES = [
 ]
 # Google reviews, word for word (whole sentences only)
 REVIEWS = [
- ("Mystic Tora", "The results blew me away",
+ ("Mystic Tora", "mystic-tora", "The results blew me away",
   "My bike came back looking like absolute showroom condition. Throughout the whole process, they gave timely updates on the progress, which really shows how trustworthy, transparent, and professional they are."),
- ("Yves Hakim", "It honestly felt like I was picking up a brand new ride",
+ ("Yves Hakim", "yves-hakim", "It honestly felt like I was picking up a brand new ride",
   "The detailing was top-notch, every part of the bike looked spotless, polished, and just overall stunning. The person behind Motosaka was incredibly humble and friendly."),
- ("uzair a'lfullah", "No swirls or scratches visible anymore",
+ ("uzair a'fifullah", "uzair", "No swirls or scratches visible anymore",
   "Not a single bit of dust left, feels like I just got a brand new bike again. Totally worth it and highly recommended!"),
- ("Md Shahz", "Affordable and best detailing ever",
+ ("Md Shahz", "md-shahz", "Affordable and best detailing ever",
   "He is super friendly, accommodating and detailed in his work."),
- ("Noraini Abas", "The results exceeded my expectations",
+ ("Noraini Abas", "noraini-abas", "The results exceeded my expectations",
   "The attention to detail was outstanding and the level of care put into every corner of the bike truly shows his passion and professionalism. I'll definitely be returning for future treatments."),
 ]
 FAQ = [

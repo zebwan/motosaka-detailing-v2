@@ -297,42 +297,26 @@ REVIEWS = {
     "headline": "What riders say after picking up their bikes.",
     "body": "Rated 5.0 by riders who value finish, care, and attention to detail.",
     "rating": "5.0",
+    # word for word from Google, checked 28 Dec 2026: name, date shown, picture file, text
     "items": [
-        ("Mystic Tora", "5 months ago",
-         "I sent my bike in for their Level 3 package and honestly, the results blew me away. My bike came back "
-         "looking like absolute showroom condition. They dismantled carefully and detailed my exhaust also — it "
-         "came out super shiny and cleaner than I've seen it. Throughout the whole process, they gave timely "
-         "updates on the progress, which really shows how trustworthy, transparent, and professional they are."),
-        ("Xiang Hui", "8 months ago",
-         "Hapek did an outstanding job washing my bike! He's incredibly detailed and meticulous, making sure every "
-         "corner is spotless. I honestly don't think you can find the same level of service anywhere else at this "
-         "price. I especially love how the engine bay shines after the wash — it looks like new!"),
-        ("Yves Hakim", "7 months ago",
-         "Shoutout to Motosaka for the incredible job on my bike! The detailing was top-notch, every part of the "
-         "bike looked spotless, polished, and just overall stunning. It honestly felt like I was picking up a brand "
-         "new ride. The person behind Motosaka was incredibly humble and friendly."),
-        ("uzair a'lfullah", "6 months ago",
-         "Sent my bike for the Level 3 Correction Detail and honestly I'm super happy with the result. My bike looks "
-         "so clean and glossy, no swirls or scratches visible anymore. Not a single bit of dust left, feels like I "
-         "just got a brand new bike again. Totally worth it and highly recommended!"),
-        ("Dominic Lim", "2 months ago",
-         "I'll let the photos speak for themselves. Great vibes, wonderful quality. The time and effort took by "
-         "Hapek and his partner really shows. Thanks once again."),
-        ("Md Shahz", "8 months ago",
-         "Affordable and best detailing ever done by a humble and talented guy! He is super friendly, accommodating "
-         "and detailed in his work. Highly recommended — he basically transformed our bikes to make them look like "
-         "brand new again!"),
-        ("Iswandy Isa", "9 months ago",
-         "Motosaka is one of the best wash and detailing. Awesome! Never seen or met a superb service like yours. "
-         "Definitely coming back. One thing I like about this home-base service — the vibe, chill and relax."),
-        ("Ronan Keida", "5 months ago",
-         "Brought my bike to Motosaka Detailing, and they did an amazing job! The attention to detail was incredible, "
-         "every surface looks spotless and the finish is better than when I first got it. Super professional, "
-         "friendly team, and clearly passionate about what they do."),
-        ("Noraini Abas", "9 months ago",
-         "I recently sent my bike for detailing and I have to say the results exceeded my expectations. The attention "
-         "to detail was outstanding and the level of care put into every corner of the bike truly shows his passion "
-         "and professionalism. I'll definitely be returning for future treatments."),
+        ('Mystic Tora', 'a year ago', 'mystic-tora',
+         'I sent my bike in for their Level 3 package and honestly, the results blew me away. My bike came back looking like absolute showroom condition. They dismantled carefully and detailed my exhaust also it came out super shiny and cleaner than I’ve ever seen it. Throughout the whole process, they gave timely updates on the progress, which really shows how trustworthy, transparent, and professional they are.'),
+        ('Xiang Hui', 'a year ago', 'xiang-hui',
+         'Hapek did an outstanding job washing my bike! He’s incredibly detailed and meticulous, making sure every corner is spotless. I honestly don’t think you can find the same level of service anywhere else at this price. I especially love how the engine bay shines after the wash — it looks like new!'),
+        ('Yves Hakim', 'a year ago', 'yves-hakim',
+         'Shoutout to Motosaka for the incredible job on my bike! The detailing was top-notch, every part of the bike looked spotless, polished, and just overall stunning. It honestly felt like I was picking up a brand new ride. On top of that, the person behind Motosaka was incredibly humble and friendly.'),
+        ("uzair a'fifullah", 'a year ago', 'uzair',
+         'Sent my bike for the Level 3 Correction Detail and honestly I’m super happy with the result. My bike looks so clean and glossy, no swirls or scratches visible anymore. Not a single bit of dust left, feels like I just got a brand new bike again.'),
+        ('Dominic Lim', '11 months ago', 'dominic-lim',
+         "I'll let the photos speak for themselves. Great vibes, wonderful quality. The time and effort took by Hapek and his partner, really shows. Thanks once again."),
+        ('Md Shahz', 'a year ago', 'md-shahz',
+         'Affordable and best detailing ever done by a humble and talented guy! He is super friendly, accommodating and detailed in his work. Highly recommended and he basically transformed our bikes to make it look like brand new again!'),
+        ('Iswandy Isa', 'a year ago', 'iswandy-isa',
+         'Motosaka one of the best wash n detailing. Awesome! Never seen or met a superb service like yours. Definitely coming back. One thing I like this home base service, the vibe, chill and relax.'),
+        ('Ronan Keida', 'a year ago', 'ronan-keida',
+         'Brought my bike to Motosaka Detailing, and they did an amazing job! The attention to detail was incredible, every surface looks spotless and the finish is better than when I first got it. Super professional, friendly team, and clearly passionate about what they do.'),
+        ('Noraini Abas', 'a year ago', 'noraini-abas',
+         'i recently sent my bike for detailing and i have to say the results exceeded my expectations. the attention to detail was outstanding and the level of care put into every corner of the bike truly shows his passion and professionalism.'),
     ],
     "cta": ("Read every review on Google", "https://www.google.com/search?q=Motosaka+Detailing+Johor+Bahru"),
 }

@@ -371,10 +371,10 @@ TEAM_HTML = f'''
 </section>'''
 
 # ════════════════════════════════════════════════════════════ 008 REVIEWS
-def rv_card(nm, ago, txt):
+def rv_card(nm, ago, pic, txt):
     return (f'<article class="rv-card"><span class="rv-mark">&rdquo;</span>'
             f'<p class="rv-quote">{e(txt)}</p>'
-            f'<div class="rv-by"><span class="rv-av">{e(nm[0].upper())}</span>'
+            f'<div class="rv-by"><img class="rv-av" src="assets/img/reviewers/{pic}.webp" alt="" width="40" height="40" decoding="async">'
             f'<span class="rv-meta"><b>{e(nm)}</b><i>{e(ago)} &middot; Google</i></span>'
             f'</div></article>')
 
@@ -518,7 +518,7 @@ PAGE = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=1228">
 </head>
 <body>
 <a class="skip" href="#work">Skip to content</a>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:type" content="website"><meta property="og:title" content="{{TITLE}}"><meta property="og:description" content="{{DESC}}"><meta property="og:url" content="{{URL}}"><meta property="og:image" content="{{URL}}assets/img/og.jpg">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preload" href="assets/fonts/it.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v={{V}}">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{{LD}}</script>
+</head>
+<body>
+{{SYM}}
+<a class="skip" href="#packages">Skip to packages</a>
+<button type="button" class="bar1" data-book>{{BAR}}</button>
+<header class="top on-light"><a class="logo" href="#top" aria-label="Motosaka Detailing, back to top">{{LOGO}}</a><nav class="pill" aria-label="Main">{{PILL}}</nav><div class="right">{{NAVBTN}}<button type="button" class="mb hb" id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i class="wp"></i><svg viewBox="0 0 20 20" aria-hidden="true"><g class="e"><rect x="7.8" y="0" width="4.4" height="4.4" rx="1"/><rect x="0" y="7.800" width="4.400" height="4.400" rx="1"/><rect x="15.600" y="7.800" width="4.400" height="4.400" rx="1"/><rect x="7.800" y="15.600" width="4.400" height="4.400" rx="1"/></g><rect x="0" y="0" width="4.4" height="4.4" rx="1"/><rect x="15.6" y="0" width="4.4" height="4.4" rx="1"/><rect x="7.8" y="7.8" width="4.4" height="4.4" rx="1"/><rect x="0" y="15.6" width="4.4" height="4.4" rx="1"/><rect x="15.6" y="15.6" width="4.4" height="4.4" rx="1"/></svg></button></div></header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
+  <ul class="mol">{{MENU}}</ul>
+  <aside class="mside"><div class="finder"><label for="fq">Find a package</label><div class="fbox"><input id="fq" type="search" placeholder="Try scratches, exhaust or old bike" autocomplete="off"><kbd aria-hidden="true">/</kbd></div><div class="fres" aria-live="polite"></div></div>
+  <div class="mfoot"><p>Motorcycle detailing studio in Johor Bahru. By appointment.</p><a href="tel:+{{WAN}}">{{PHONE}}</a><a href="mailto:{{MAIL}}">{{MAIL}}</a><p class="msoc"><a href="{{IG}}" {{EXT}}>Instagram</a><a href="{{TT}}" {{EXT}}>TikTok</a><a href="{{MAPS}}" {{EXT}}>Google Maps</a></p></div></aside>
+</div>
+
+<main id="top">
+<section class="flow" id="flow" aria-label="Motorcycle detailing in Johor Bahru"><div class="pin">
+  <div class="hero" id="hero"><picture class="hm" id="hm"><source media="(max-width:600px)" srcset="assets/img/hero-m.webp"><source media="(max-width:991px)" srcset="assets/img/hero-t.webp"><img id="hi" src="assets/img/hero.webp" alt="Red Ducati motorcycle after detailing at Motosaka in Johor Bahru" width="2400" height="1500" fetchpriority="high"></picture><div class="lens" aria-hidden="true"><img alt=""></div><h1 id="h1">{{H1}}</h1>{{HCTA}}</div>
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <div class="ring" id="ring"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path class="arc aa"/><path class="arc ab"/><path class="arc ac"/><circle class="dt da" r="0"/><circle class="dt db" r="0"/><circle class="dt dc" r="0"/><path class="hit" data-k="a"/><path class="hit" data-k="b"/><path class="hit" data-k="c"/></svg>{{LABS}}</div>
+  <div class="copy" id="copy"><div class="ci"><h2>{{RING}}</h2><a class="cgo" href="#packages"><span class="r"><span class="ri"><span>See packages</span><span aria-hidden="true">See packages</span></span></span>{{AR}}</a></div></div>
+  <canvas id="tide" aria-hidden="true"></canvas>
+</div></section>
+
+<section class="range" id="packages" aria-labelledby="h-pk"><div class="rhead"><div><p class="kick">Detailing packages</p><h2 class="h2" id="h-pk"><span class="ml"><span>Motorcycle detailing</span></span><span class="ml"><span>packages from RM50.</span></span></h2></div><div class="ctrl"><p class="count" aria-live="polite"><b id="ci">1</b> of {{NPK}}</p><button type="button" class="nv hb" id="pv" aria-label="Previous package"><i class="wp"></i>{{AR}}</button><button type="button" class="nv hb" id="nx" aria-label="Next package"><i class="wp"></i>{{AR}}</button>{{PKALL}}</div></div>
+  <div class="tw" id="tw"><ul class="track" id="tr">{{CARDS}}</ul></div><div class="pbar"><i id="pb"></i></div></section>
+
+<section class="fig" id="about" aria-label="Motosaka in numbers"><figure class="fm"><img src="assets/img/fig.webp" alt="Steam cleaning a motorcycle at the Motosaka studio in Johor Bahru" width="1080" height="1420" loading="lazy"></figure><div class="fs"><ul class="fsts">{{NUMS}}</ul><p class="fab">{{ABOUT}}</p></div></section>
+
+<section class="rx" id="prices" aria-labelledby="h-rx"><div class="rxt"><div><p class="kick">Price list</p><h2 class="h2" id="h-rx"><span class="ml"><span>Motorcycle detailing</span></span><span class="ml"><span>prices in Johor Bahru</span></span></h2></div><div class="rxc"><b>{{NPK}}</b><p>detailing packages,<br>price confirmed before we start</p></div></div>
+  <div class="cols" aria-hidden="true"><span>Package</span><span>Treatment</span><span>Time</span><span>Price</span></div><ul class="rxl" id="rxl">{{ROWS}}</ul>
+  <div class="rxf"><p>Need help choosing? <a href="{{WAP}}" {{EXT}}>Send us a photo of your bike</a></p>{{RXALL}}</div></section>
+
+<section class="dial" id="services" aria-labelledby="h-sv"><div class="ds"><h2 class="vh" id="h-sv">Motorcycle detailing services in Johor Bahru</h2><ul class="vh">{{SVCT}}</ul>
+  <div class="do" aria-hidden="true"><canvas id="dg"></canvas><svg class="dr" viewBox="-52 -52 104 104">{{TICKS}}</svg></div>
+  <div class="dl"><p class="kick">Services</p><ul>{{SVC}}</ul><a href="#prices">See all prices{{AR}}</a></div>
+  <div class="dn" aria-hidden="true"><p id="di"><span class="fi"><span>1</span></span> of {{NSV}}</p><p id="dt">{{SL}}</p><p id="dx">{{SX}}</p></div></div></section>
+
+<section class="work" id="work" aria-labelledby="h-wk"><h2 class="h2 sm" id="h-wk">{{WORKH}}</h2><ul class="grid">{{TILES}}<li class="tile all" style="--c:3/4"><a class="hb" href="{{IG}}" {{EXT}}><i class="wp"></i><small>@motosakadetailing</small><b>More on Instagram</b>{{AR}}</a></li></ul></section>
+
+<section class="help" id="book-options" aria-label="Book motorcycle detailing"><p class="kick">Book your bike</p><div class="hg">
+  <article class="hc"><div><h3>I know which package I want</h3><p>Pick a package, add your bike model and send. We confirm your slot on WhatsApp.</p></div><div><ul><li><button type="button" data-book>{{AR}}<span>Book an appointment</span></button></li><li><a href="#prices">{{AR}}<span>Compare prices and times</span></a></li></ul><p class="hf"><span>Call or WhatsApp</span><a href="tel:+{{WAN}}">{{PHONE}}</a></p></div></article>
+  <article class="hc dk" data-dark><div><h3>I'm not sure what my bike needs</h3><p>Send a photo of the paint, exhaust or wheels. We recommend the right treatment.</p></div><div><ul><li><a href="{{WAP}}" {{EXT}}>{{AR}}<span>Send a photo on WhatsApp</span></a></li><li><a href="#services">{{AR}}<span>See our detailing services</span></a></li><li><a href="#faq">{{AR}}<span>Read common questions</span></a></li></ul><p class="hf"><span>Email</span><a href="mailto:{{MAIL}}">{{MAIL}}</a></p></div></article></div></section>
+
+<section class="news" id="reviews" aria-labelledby="h-rv"><div class="nhead"><div><h2 class="h2 xs" id="h-rv"><span class="ml"><span>Google reviews</span></span></h2><a class="all" href="{{MAPS}}" {{EXT}}>5.0 from 92 reviews</a></div><div class="ctrl"><button type="button" class="nv hb" id="rp" aria-label="Previous review"><i class="wp"></i>{{AR}}</button><button type="button" class="nv hb" id="rn" aria-label="Next review"><i class="wp"></i>{{AR}}</button></div></div>
+  <div class="tw" id="rw"><ul class="track" id="rt">{{REVS}}</ul></div><div class="pbar"><i id="rb"></i></div></section>
+
+<section class="faq" id="faq" aria-labelledby="h-fq"><div class="fqa"><h2 class="h2" id="h-fq"><span class="ml"><span>Detailing FAQ</span></span></h2><p>Prices, packages, treatments and booking for motorcycle detailing in Johor Bahru.</p></div><div class="fqb"><div class="tabs" role="tablist" aria-label="FAQ topics">{{TABS}}</div><div class="fls">{{FAQS}}</div></div></section>
+
+<section class="cta" id="contact" data-dark aria-labelledby="h-ct"><picture><source media="(max-width:767px)" srcset="assets/img/cta-m.webp"><img class="ctai" src="assets/img/cta.webp" alt="White vintage scooter after detailing" width="2000" height="1332" loading="lazy"></picture><h2 class="h2" id="h-ct"><span class="ml"><span>Book your motorcycle</span></span><span class="ml"><span>detailing in Johor Bahru</span></span></h2><p>Tell us your bike model and the package you want. We reply on WhatsApp to confirm the price and your slot.</p>{{CCTA}}</section>
+</main>
+
+<footer class="foot" id="footer" data-dark><div class="f1">{{FLOGO}}<nav aria-label="On this page"><p class="kick">On this page</p>{{FNAV}}</nav><div><p class="kick">Follow</p><a href="{{IG}}" {{EXT}}>Instagram</a><a href="{{TT}}" {{EXT}}>TikTok</a></div><div><p class="kick">Contact</p><a href="{{WA}}" {{EXT}}>WhatsApp</a><a href="tel:+{{WAN}}">{{PHONE}}</a><a href="mailto:{{MAIL}}">{{MAIL}}</a></div></div>
+  <div class="f2"><p>Motosaka Detailing is a motorcycle detailing studio in Johor Bahru. We offer snow foam washing, paint correction, exhaust polishing, wax protection and full restoration for scooters, sport bikes and superbikes.</p><div><p class="kick">Find us</p><p>Johor Bahru, Malaysia. By appointment.</p><a href="{{MAPS}}" {{EXT}}>Open in Google Maps</a></div></div>
+  <div class="f3"><span>© 2026 Motosaka Detailing</span><a href="#top">Back to top</a></div></footer>
+<section class="reveal" id="reveal" data-dark aria-hidden="true"><div class="rin"><picture><source media="(max-width:767px)" srcset="assets/img/reveal-m.webp"><img src="assets/img/reveal.webp" alt="" width="2200" height="1774" loading="lazy"></picture><svg class="wm" viewBox="0 0 {{LW}} {{LH}}" fill="currentColor">{{WM}}</svg></div></section>
+
+<div class="wabar" aria-hidden="true" inert>{{BARCTA}}</div>
+
+<div class="bk" id="book" role="dialog" aria-modal="true" aria-labelledby="bkh" aria-hidden="true" inert><div class="bks"><div class="bkt">{{LOGO}}<button type="button" class="bx hb"><i class="wp"></i><span>Close</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
+  <form class="bf" novalidate><div class="bl"><h2 class="h2 xs" id="bkh">Book your motorcycle detailing</h2><p>Fill this in and WhatsApp opens with your message ready. Nothing is charged here.</p><div class="binc" aria-live="polite"></div></div>
+  <div class="br"><fieldset><legend>Choose a package</legend><div class="chips">{{CHIPS}}</div></fieldset><div class="flds"><label><span>Your name</span><input name="name" autocomplete="name" required></label><label><span>Bike model</span><input name="bike" placeholder="For example Yamaha Y16" required></label><label class="wide"><span>Preferred day (optional)</span><input name="when" placeholder="For example Saturday morning"></label></div><p class="err" role="alert"></p>{{SEND}}<p class="alt">Prefer to call? <a href="tel:+{{WAN}}">{{PHONE}}</a></p></div></form></div></div>
+
+<script type="application/json" id="pk">{{PK}}</script>
+<script src="assets/js/gsap.min.js" defer></script><script src="assets/js/ScrollTrigger.min.js" defer></script><script src="assets/js/lenis.min.js" defer></script><script src="assets/js/liquid.js?v={{V}}" defer></script><script src="assets/js/dial.js?v={{V}}" defer></script><script src="assets/js/main.js?v={{V}}" defer></script>
+</body>
+</html>
