@@ -113,12 +113,13 @@ var sfOn=false;
   var sec=$('#services'),box=$('.film',sec),cv=$('#vc'),stops=$$('.stop',sec),tabs=$$('.sl button',sec),pins=$$('.spot',sec),J=JSON.parse($('#rl').textContent),R=J.road,sum=0,road=R.map(function(r){var o={a:sum,w:r[0],f:r[1],t:r[2],k:r[3]};sum+=r[0];return o});
   var small=matchMedia('(max-width:991px)'),V=(document.querySelector('script[src*="reel.js"]').src.match(/\?v=\d+/)||[''])[0],reel=Reel(cv,'assets/film/',V,{upright:function(){return small.matches},onready:function(){box.classList.add('ready')}});
   var top=0,span=1,wide=0,inside=false,keep=0,cur=-2,pinAt=-2,mid=[];road.forEach(function(o,i){if(o.k>=0)mid[o.k]=o.k===0?0:o.k===stops.length-1?o.a+o.w*.6:o.a+o.w*.5});
-  function size(){var back=wide&&wide!==innerWidth&&inside?keep:-1;wide=innerWidth;top=sec.getBoundingClientRect().top+scrollY;span=Math.max(1,sec.offsetHeight-innerHeight);reel.size();
-    var w=box.clientWidth,h=box.clientHeight,m=small.matches,W=m?900:1600,k=Math.max(w/W,h/900),ox=(w-W*k)*(m?.5:.2),oy=(h-900*k)*.5;
+  function size(){var back=wide&&wide!==innerWidth&&inside?keep:-1;wide=innerWidth;top=sec.getBoundingClientRect().top+scrollY;span=Math.max(1,sec.offsetHeight-$('.sf',sec).offsetHeight);reel.size();place();
+    if(back>=0)requestAnimationFrame(function(){var y=top+back/sum*span;if(lenis){lenis.resize();lenis.scrollTo(y,{immediate:true,force:true})}else scrollTo(0,y)})}      // a turned phone stays on the same service
+  function place(){var w=box.clientWidth,h=box.clientHeight,m=small.matches,W=m?900:1600,k=Math.max(w/W,h/900),ox=(w-W*k)*(m?.5:.2),oy=(h-900*k)*.5;
     pins.forEach(function(p){var i=+p.dataset.i,x=+p.dataset.x;if(m)x=(x-J.cx[i])*1920/1080+.5;p.style.left=(ox+x*W*k).toFixed(1)+'px';p.style.top=(oy+p.dataset.y*900*k).toFixed(1)+'px';
       var X=ox+x*W*k,b=$('b',p),bw=b.offsetWidth+44,side=p.dataset.s||(p.dataset.s=p.classList.contains('pl')?'l':'r'),R0=X+bw-(w-10),L0=bw-X+10;if(side==='r'?R0>0&&L0<R0:L0>0&&R0<L0)side=side==='r'?'l':'r';      // a label that would leave the picture goes to the other side of its dot
-      p.classList.toggle('pl',side==='l');p.classList.toggle('pr',side==='r');b.style.marginLeft=b.style.marginRight='';if(side==='r'&&R0>0)b.style.marginLeft=-R0+'px';if(side==='l'&&L0>0)b.style.marginRight=-L0+'px'});
-    if(back>=0)requestAnimationFrame(function(){var y=top+back/sum*span;if(lenis){lenis.resize();lenis.scrollTo(y,{immediate:true,force:true})}else scrollTo(0,y)})}      // a turned phone stays on the same service
+      p.classList.toggle('pl',side==='l');p.classList.toggle('pr',side==='r');b.style.marginLeft=b.style.marginRight='';if(side==='r'&&R0>0)b.style.marginLeft=-R0+'px';if(side==='l'&&L0>0)b.style.marginRight=-L0+'px'})}
+  if(window.ResizeObserver)new ResizeObserver(place).observe(box);      // the picture grows when the browser bar hides: the labels follow
   function show(i){if(i===cur)return;var old=stops[cur],now=stops[i],d=i>cur?1:-1;cur=i;
     stops.forEach(function(s,j){s.inert=j!==i});if(i>=0)tabs.forEach(function(t,j){t.parentNode.classList.toggle('on',j===i);j===i?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')});
     stops.forEach(function(s){if(s!==now&&s.style.visibility!=='hidden')gsap.to(s.querySelectorAll('h3,p,.sb'),{autoAlpha:0,y:-14*d,duration:.28,stagger:.02,ease:'power2.in',overwrite:true,onComplete:function(){if(stops[cur]!==s)s.style.visibility='hidden'}})});
@@ -126,7 +127,7 @@ var sfOn=false;
   function pin(i){if(i===pinAt)return;pinAt=i;var n=0;pins.forEach(function(p){var on=+p.dataset.i===i;p.style.transitionDelay=on?(.12*n++)+'s':'0s';p.classList.toggle('on',on)})}
   function at(d){var i=0;while(i<road.length-1&&d>=road[i].a+road[i].w)i++;var o=road[i],q=clamp((d-o.a)/o.w),next=road[i+1],s=o.k;
     if(o.k===-1)s=0;if(o.k===-2){var p=road[i-1].k;if(p<0)p=0;s=small.matches?(q<.5?p:p+1):q<.16?p:q>.76?p+1:-1}
-    show(s);pin(o.k>=0?o.k:-1);sec.classList.toggle('open',s>=0);
+    show(s);pin(o.k>=0?o.k:-1);sec.classList.toggle('open',s>=0);sec.classList.toggle('past',s!==0);
     cv.style.transform=o.k>0&&o.k<stops.length-1?'scale('+(1+.022*Math.sin(Math.PI*q)).toFixed(4)+')':'';
     tabs.forEach(function(t,j){var m0=j?mid[j-1]:0,m1=mid[j]||1;t.style.setProperty('--q',j===0?1:clamp((d-m0)/(m1-m0)).toFixed(3))});
     return o.f+(o.t-o.f)*q}
